@@ -1,48 +1,42 @@
 import { Bot } from 'lucide-react';
 import { DressingProvider, useDressing } from './context/DressingContext';
-import { Sidebar } from './components/layout/Sidebar';
+import { WeatherAmbientBackdrop } from './components/weather/WeatherAmbientBackdrop';
 import { TopBar } from './components/layout/TopBar';
+import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { ToastNotification } from './components/layout/ToastNotification';
 import { AIAgentDrawer } from './components/ai/AIAgentDrawer';
-import { HomePage } from './pages/HomePage';
 import { WardrobePage } from './pages/WardrobePage';
-import { OutfitCreatorPage } from './pages/OutfitCreatorPage';
 import { CalendarTravelPage } from './pages/CalendarTravelPage';
-import { WeatherPage } from './pages/WeatherPage';
-import { ColorsPage } from './pages/ColorsPage';
-import { FavoritesPage } from './pages/FavoritesPage';
 import { StatsShoppingPage } from './pages/StatsShoppingPage';
 import { ProfilePage } from './pages/ProfilePage';
 
 function ActivePageView() {
   const { page } = useDressing();
 
-  if (page === 'accueil') return <HomePage />;
-  if (page === 'dressing') return <WardrobePage />;
-  if (page === 'createur') return <OutfitCreatorPage />;
   if (page === 'calendrier') return <CalendarTravelPage />;
-  if (page === 'meteo') return <WeatherPage />;
-  if (page === 'couleurs') return <ColorsPage />;
-  if (page === 'favoris') return <FavoritesPage />;
   if (page === 'statistiques') return <StatsShoppingPage />;
-  return <ProfilePage />;
+  if (page === 'profil') return <ProfilePage />;
+  return <WardrobePage />;
 }
 
 function AppShell() {
   const { aiDrawerOpen, openAI } = useDressing();
 
   return (
-    <div className="app-layout">
-      <Sidebar />
+    <div className="app-shell">
+      <WeatherAmbientBackdrop />
+      <TopBar />
 
       <main className="main-content">
-        <TopBar />
         <ActivePageView />
       </main>
 
+      <MobileBottomNav />
+
       {!aiDrawerOpen && (
         <button type="button" className="btn btn-primary ai-fab" onClick={openAI}>
-          <Bot size={18} /> Styliste IA
+          <Bot size={18} />
+          <span>Styliste IA</span>
         </button>
       )}
 

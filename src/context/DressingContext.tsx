@@ -42,6 +42,14 @@ function loadSavedState(): SavedState | null {
 export interface DressingContextValue {
   page: AppPage;
   setPage: (page: AppPage) => void;
+  fittingRoomOpen: boolean;
+  fittingRoomMode: 'free' | 'daily';
+  selectedGarmentIds: string[];
+  openFittingRoom: (mode?: 'free' | 'daily') => void;
+  closeFittingRoom: () => void;
+  toggleGarmentInOutfit: (garment: Garment, autoOpen?: boolean) => void;
+  applyOutfitSelection: (garmentIds: string[], openCabine?: boolean, mode?: 'free' | 'daily') => void;
+  clearOutfitSelection: () => void;
   wardrobe: Garment[];
   outfits: Outfit[];
   events: CalendarEvent[];
@@ -85,7 +93,10 @@ const DressingContext = createContext<DressingContextValue | null>(null);
 export function DressingProvider(props: { children: ReactNode }) {
   const saved = loadSavedState();
 
-  const [page, setPage] = useState<AppPage>('accueil');
+  const [page, setPage] = useState<AppPage>('dressing');
+  const [fittingRoomOpen, setFittingRoomOpen] = useState(false);
+  const [fittingRoomMode, setFittingRoomMode] = useState<'free' | 'daily'>('free');
+  const [selectedGarmentIds, setSelectedGarmentIds] = useState<string[]>([]);
   const [wardrobe, setWardrobe] = useState<Garment[]>(
     saved && saved.wardrobe ? saved.wardrobe : INITIAL_GARMENTS
   );
@@ -164,6 +175,55 @@ export function DressingProvider(props: { children: ReactNode }) {
 
   const recommendations = filterNonDuplicateRecommendations(storeProducts, wardrobe);
 
+  function openFittingRoom(mode: 'free' | 'daily' = 'free') {
+    setPage('dressing');
+    setFittingRoomMode(mode);
+    setFittingRoomOpen(true);
+  }
+
+  function closeFittingRoom() {
+    setFittingRoomOpen(false);
+  }
+
+  function toggleGarmentInOutfit(garment: Garment, autoOpen = true) {
+    setSelectedGarmentIds(function (prev) {
+      if (prev.includes(garment.id)) {
+        return prev.filter(function (id) {
+          return id !== garment.id;
+        });
+      }
+      const kept = prev.filter(function (id) {
+        const existing = wardrobe.find(function (item) {
+          return item.id === id;
+        });
+        return !existing || existing.category !== garment.category;
+      });
+      return [...kept, garment.id];
+    });
+    setFittingRoomMode('free');
+    if (autoOpen) {
+      setPage('dressing');
+      setFittingRoomOpen(true);
+    }
+  }
+
+  function applyOutfitSelection(
+    garmentIds: string[],
+    openCabine = true,
+    mode: 'free' | 'daily' = 'free'
+  ) {
+    setSelectedGarmentIds(garmentIds);
+    setFittingRoomMode(mode);
+    if (openCabine) {
+      setPage('dressing');
+      setFittingRoomOpen(true);
+    }
+  }
+
+  function clearOutfitSelection() {
+    setSelectedGarmentIds([]);
+  }
+
   function openAI() {
     setAiDrawerOpen(true);
   }
@@ -213,6 +273,11 @@ export function DressingProvider(props: { children: ReactNode }) {
     setWardrobe(function (prev) {
       return prev.filter(function (item) {
         return item.id !== garmentId;
+      });
+    });
+    setSelectedGarmentIds(function (prev) {
+      return prev.filter(function (id) {
+        return id !== garmentId;
       });
     });
     showToast('Pièce supprimée du dressing');
@@ -326,6 +391,14 @@ export function DressingProvider(props: { children: ReactNode }) {
   const value: DressingContextValue = {
     page,
     setPage,
+    fittingRoomOpen,
+    fittingRoomMode,
+    selectedGarmentIds,
+    openFittingRoom,
+    closeFittingRoom,
+    toggleGarmentInOutfit,
+    applyOutfitSelection,
+    clearOutfitSelection,
     wardrobe,
     outfits,
     events,

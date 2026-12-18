@@ -278,9 +278,11 @@ h3, .h3 {
 }
 
 .main-content {
+  position: relative;
+  z-index: 1;
   flex: 1;
-  padding: var(--space-xl);
-  max-width: 1320px;
+  padding: 20px 28px 96px;
+  max-width: 1440px;
   margin: 0 auto;
   width: 100%;
   min-width: 0;
@@ -887,7 +889,7 @@ h3, .h3 {
   border-collapse: collapse;
   font-size: 14px;
   text-align: left;
-  background-color: #FFFFFF;
+  background-color: var(--ds-bg-surface);
   border: 1px solid var(--ds-border-subtle);
   border-radius: var(--ds-radius-md);
   overflow: hidden;
@@ -1700,44 +1702,743 @@ h3, .h3 {
   font-size: 13px;
 }
 
+/* ==========================================================================
+   REFONTE DRESSING HUB — TOPBAR, AMBIANCE MÉTÉO, CABINE & MOBILE BOTTOM BAR
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Ambiance météo très subtile en arrière-plan de toute la page */
+.weather-ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.weather-ambient-glow {
+  position: absolute;
+  inset: 0;
+  transition: background 0.6s ease;
+}
+
+.weather-ambient--clear .weather-ambient-glow {
+  background: radial-gradient(
+    ellipse 70% 42% at 82% -4%,
+    rgba(210, 178, 134, 0.24) 0%,
+    rgba(200, 179, 154, 0.08) 48%,
+    transparent 78%
+  );
+}
+
+:root.dark .weather-ambient--clear .weather-ambient-glow {
+  background: radial-gradient(
+    ellipse 68% 40% at 82% -4%,
+    rgba(212, 142, 114, 0.16) 0%,
+    rgba(176, 151, 130, 0.06) 50%,
+    transparent 78%
+  );
+}
+
+.weather-ambient--cloudy .weather-ambient-glow {
+  background: linear-gradient(
+    180deg,
+    rgba(154, 132, 114, 0.14) 0%,
+    rgba(200, 179, 154, 0.05) 34%,
+    transparent 65%
+  );
+}
+
+:root.dark .weather-ambient--cloudy .weather-ambient-glow {
+  background: linear-gradient(
+    180deg,
+    rgba(176, 151, 130, 0.1) 0%,
+    rgba(130, 109, 92, 0.04) 36%,
+    transparent 68%
+  );
+}
+
+.weather-ambient--rain .weather-ambient-glow {
+  background: linear-gradient(
+    180deg,
+    rgba(122, 110, 101, 0.16) 0%,
+    rgba(154, 132, 114, 0.06) 40%,
+    transparent 72%
+  );
+}
+
+:root.dark .weather-ambient--rain .weather-ambient-glow {
+  background: linear-gradient(
+    180deg,
+    rgba(169, 155, 141, 0.12) 0%,
+    rgba(71, 61, 54, 0.08) 42%,
+    transparent 74%
+  );
+}
+
+.weather-ambient--snow .weather-ambient-glow {
+  background: radial-gradient(
+    ellipse 90% 45% at 50% -10%,
+    rgba(250, 247, 242, 0.45) 0%,
+    rgba(224, 209, 184, 0.14) 55%,
+    transparent 82%
+  );
+}
+
+:root.dark .weather-ambient--snow .weather-ambient-glow {
+  background: radial-gradient(
+    ellipse 90% 45% at 50% -10%,
+    rgba(250, 247, 242, 0.11) 0%,
+    rgba(212, 199, 184, 0.04) 55%,
+    transparent 82%
+  );
+}
+
+.weather-ambient-particles {
+  position: absolute;
+  inset: -60px 0 0 0;
+}
+
+.weather-ambient--rain .weather-ambient-particles {
+  opacity: 0.22;
+  background-image:
+    repeating-linear-gradient(
+      104deg,
+      transparent 0 42px,
+      rgba(122, 110, 101, 0.35) 42px 43px,
+      transparent 43px 96px
+    );
+  background-size: 160px 180px;
+  animation: weatherRainDrift 6s linear infinite;
+}
+
+:root.dark .weather-ambient--rain .weather-ambient-particles {
+  opacity: 0.16;
+  background-image:
+    repeating-linear-gradient(
+      104deg,
+      transparent 0 42px,
+      rgba(212, 199, 184, 0.32) 42px 43px,
+      transparent 43px 96px
+    );
+}
+
+.weather-ambient--snow .weather-ambient-particles {
+  opacity: 0.3;
+  background-image:
+    radial-gradient(circle, rgba(130, 109, 92, 0.35) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(200, 179, 154, 0.4) 1px, transparent 1.8px);
+  background-size: 110px 110px, 75px 75px;
+  background-position: 0 0, 38px 46px;
+  animation: weatherSnowDrift 16s linear infinite;
+}
+
+:root.dark .weather-ambient--snow .weather-ambient-particles {
+  opacity: 0.22;
+  background-image:
+    radial-gradient(circle, rgba(250, 247, 242, 0.45) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(212, 199, 184, 0.35) 1px, transparent 1.8px);
+}
+
+@keyframes weatherRainDrift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(60px);
+  }
+}
+
+@keyframes weatherSnowDrift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(55px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-ambient-particles {
+    animation: none;
+  }
+}
+
+/* Barre supérieure persistante (sans sidebar) */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--ds-overlay-surface);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ds-border-subtle);
+}
+
+.app-topbar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 10px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.topbar-brand {
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  cursor: pointer;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.topbar-brand-text {
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+}
+
+.topbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border-subtle);
+}
+
+.topbar-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--ds-radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--ds-text-secondary);
+  font-family: var(--ds-font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+}
+
+.topbar-tab:hover {
+  color: var(--ds-text-primary);
+}
+
+.topbar-tab.active {
+  background: var(--ds-bg-elevated);
+  color: var(--ds-text-primary);
+  font-weight: 600;
+  box-shadow: var(--ds-shadow-xs);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.popover-anchor {
+  position: relative;
+}
+
+/* Pilule & Popover Météo ultra-léger */
+.weather-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border-subtle);
+  background: var(--ds-bg-surface);
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-body);
+  font-size: 13px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.weather-pill-btn:hover,
+.weather-pill-btn.active {
+  background: var(--ds-bg-elevated);
+  border-color: var(--ds-action-primary);
+}
+
+.weather-pill-city {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weather-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 350px;
+  max-width: calc(100vw - 24px);
+  z-index: 80;
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: var(--ds-radius-lg);
+  padding: 16px;
+  box-shadow: var(--ds-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.weather-popover .city-search-box {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.weather-popover-temp {
+  font-family: var(--ds-font-heading);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ds-text-primary);
+}
+
+.weather-popover-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weather-mini-day {
+  background: var(--ds-bg-canvas);
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: 8px;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+}
+
+.weather-mini-day .caption {
+  font-size: 10px;
+  line-height: 1.1;
+}
+
+.weather-mini-temp {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ds-text-primary);
+}
+
+/* Avatar & Dropdown Profil / Statistiques */
+.avatar-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 2px;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--ds-border-subtle);
+  background: var(--ds-bg-surface);
+  color: var(--ds-text-primary);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.avatar-menu-trigger:hover,
+.avatar-menu-trigger.active {
+  background: var(--ds-bg-elevated);
+  border-color: var(--ds-action-primary);
+}
+
+.ds-avatar-sm {
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+}
+
+.avatar-chevron {
+  color: var(--ds-text-secondary);
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 260px;
+  max-width: calc(100vw - 24px);
+  z-index: 85;
+  background: var(--ds-bg-surface);
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: var(--ds-radius-md);
+  box-shadow: var(--ds-shadow-md);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.profile-dropdown-header {
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--ds-border-subtle);
+  margin-bottom: 2px;
+}
+
+.profile-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--ds-radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition-smooth);
+}
+
+.profile-dropdown-item:hover,
+.profile-dropdown-item.active {
+  background: var(--ds-bg-elevated);
+  font-weight: 600;
+}
+
+/* Bandeau 100% minimaliste du Dressing Hub */
+.minimal-studio-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--ds-overlay-surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--ds-border-subtle);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-xs);
+}
+
+.studio-weather-chip {
+  font-size: 12px;
+  padding: 5px 11px;
+}
+
+/* Barre dépliable Harmonies Couleurs */
+.color-harmony-bar {
+  padding: 16px;
+}
+
+.color-picker-sm {
+  width: 36px;
+  height: 36px;
+}
+
+.color-harmony-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.color-strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.color-strip-item .caption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.color-strip-fill {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--ds-border-subtle);
+}
+
+/* Espace de travail Dressing + Cabine sticky à la demande */
+.studio-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.studio-workspace--with-cabine {
+  grid-template-columns: minmax(0, 1.38fr) minmax(360px, 440px);
+}
+
+.studio-wardrobe-col {
+  min-width: 0;
+}
+
+.studio-cabine-panel {
+  position: sticky;
+  top: 76px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.cabine-card {
+  padding: 18px;
+}
+
+.cabine-card .fitting-avatar-frame {
+  min-height: 300px;
+}
+
+.cabine-card .fitting-avatar-frame img {
+  height: 300px;
+}
+
+.cabine-section {
+  padding-top: 14px;
+  border-top: 1px solid var(--ds-border-subtle);
+}
+
+.garment-cabine-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: var(--ds-action-primary);
+  color: var(--ds-on-action-primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--ds-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 2;
+}
+
+/* Modale Colorimétrie 3 photos */
+.modal-wide {
+  max-width: 820px;
+  width: 100%;
+}
+
+.colorimetry-slot-card {
+  padding: 12px;
+}
+
+.colorimetry-preview {
+  aspect-ratio: 3 / 4;
+  max-height: 180px;
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-bg-canvas);
+  border: 1px dashed var(--ds-border-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.colorimetry-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.colorimetry-swatches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+
+.colorimetry-visuals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.colorimetry-visual-img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--ds-radius-md);
+  border: 1px solid var(--ds-border-subtle);
+}
+
+/* Barre de navigation basse mobile */
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .studio-workspace--with-cabine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .studio-cabine-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    max-height: none;
+    background: var(--ds-bg-canvas);
+    padding: 16px 16px 88px;
+    overflow-y: auto;
+  }
+}
+
 @media (max-width: 960px) {
   .two-col-grid, .three-col-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 768px) {
-  .app-layout {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: static;
-    flex-direction: row;
-    overflow-x: auto;
-    border-right: none;
-    border-bottom: 1px solid var(--ds-border-subtle);
-    padding: var(--space-sm);
-    align-items: center;
-  }
-
-  .sidebar-brand, .sidebar-footer {
+@media (max-width: 860px) {
+  .topbar-tabs {
     display: none;
   }
 
-  .nav-item {
-    width: auto;
-    white-space: nowrap;
+  .app-topbar-inner {
+    padding: 8px 14px;
+    gap: 8px;
+  }
+
+  .topbar-brand-text {
+    font-size: 18px;
   }
 
   .main-content {
-    padding: var(--space-md);
+    padding: 14px 14px 128px;
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: var(--ds-overlay-surface);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--ds-border-subtle);
+    z-index: 70;
+    padding: 6px 8px;
+  }
+
+  .mobile-nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--ds-text-secondary);
+    font-family: var(--ds-font-body);
+    font-size: 11.5px;
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    border-radius: var(--ds-radius-sm);
+    transition: var(--transition-smooth);
+  }
+
+  .mobile-nav-btn.active {
+    color: var(--ds-action-primary);
+    font-weight: 600;
+    background: var(--ds-bg-elevated);
+  }
+
+  .mobile-nav-icon-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .mobile-nav-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: var(--ds-radius-pill);
+    background: var(--ds-accent-warm);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-fab {
+    bottom: 76px;
+    right: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .toast-pill {
+    bottom: 80px;
+    max-width: calc(100vw - 24px);
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .weather-popover {
+    position: fixed;
+    top: 62px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  .weather-pill-city {
+    display: none;
+  }
+
+  .weather-pill-btn {
+    padding: 0 10px;
+    height: 36px;
+  }
+
+  .theme-toggle-btn {
+    width: 36px;
+    height: 36px;
   }
 
   .wardrobe-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .garment-card {
+    padding: 9px;
+  }
+
+  .search-input-wrap {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .color-harmony-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

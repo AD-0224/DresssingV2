@@ -31,6 +31,14 @@ Réponds uniquement en JSON valide avec la structure :
   }
 }`;
 
+function cleanJsonString(rawText: string): string {
+  const trimmed = rawText.trim();
+  if (trimmed.startsWith('```')) {
+    return trimmed.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+  }
+  return trimmed;
+}
+
 export async function analyzeColorimetry(
   imageUrls: string[],
   apiKey?: string
@@ -69,7 +77,7 @@ export async function analyzeColorimetry(
 
     const rawText = response.data?.choices?.[0]?.message?.content;
     if (typeof rawText === 'string' && rawText.trim()) {
-      parsed = JSON.parse(rawText) as ColorimetryResult;
+      parsed = JSON.parse(cleanJsonString(rawText)) as ColorimetryResult;
     }
   } catch {
     parsed = null;
@@ -79,4 +87,3 @@ export async function analyzeColorimetry(
 
   return parsed;
 }
-

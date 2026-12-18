@@ -189,13 +189,4 @@ export interface ColorimetryResult {
   };
 }
 
-export type AppPage =
-  | 'accueil'
-  | 'dressing'
-  | 'createur'
-  | 'calendrier'
-  | 'meteo'
-  | 'couleurs'
-  | 'favoris'
-  | 'statistiques'
-  | 'profil';
+export type AppPage = 'dressing' | 'calendrier' | 'statistiques' | 'profil';

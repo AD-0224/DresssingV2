@@ -1,27 +1,34 @@
 import { ReactNode } from 'react';
-import { Heart } from 'lucide-react';
+import { Check, Heart } from 'lucide-react';
 import { Garment } from '../../types/dressing';
 
 interface GarmentCardProps {
   garment: Garment;
   subtitle?: string;
+  isSelected?: boolean;
   onToggleFavorite?: (id: string) => void;
   badges?: ReactNode;
   footer?: ReactNode;
 }
 
 export function GarmentCard(props: GarmentCardProps) {
-  const { garment, subtitle, onToggleFavorite, badges, footer } = props;
+  const { garment, subtitle, isSelected = false, onToggleFavorite, badges, footer } = props;
   const displayedSubtitle = subtitle || `${garment.category} • ${garment.material}`;
 
   return (
-    <article className="garment-card">
+    <article className={`garment-card ${isSelected ? 'selected' : ''}`}>
       <div className="garment-image-wrapper">
         <span
           className="color-swatch"
           style={{ backgroundColor: garment.colorHex }}
           title={garment.colorName}
         />
+
+        {isSelected && (
+          <span className="garment-cabine-pill" title="Sélectionné dans la cabine">
+            <Check size={12} /> En cabine
+          </span>
+        )}
 
         {onToggleFavorite && (
           <button
@@ -47,4 +54,3 @@ export function GarmentCard(props: GarmentCardProps) {
     </article>
   );
 }
-

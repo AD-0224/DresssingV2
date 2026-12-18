@@ -1,5 +1,7 @@
-import { Moon, Sun } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { BarChart3, Calendar, ChevronDown, Moon, Shirt, Sun, User } from 'lucide-react';
 import { useDressing } from '../../context/DressingContext';
+import { WeatherQuickPopover } from '../weather/WeatherQuickPopover';
 
 function getUserInitials(name: string): string {
   const words = name.trim().split(/\s+/);
@@ -13,37 +15,151 @@ function getUserInitials(name: string): string {
 }
 
 export function TopBar() {
-  const { isNight, toggleTheme, profile, setPage } = useDressing();
+  const { page, setPage, isNight, toggleTheme, profile, wardrobe } = useDressing();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
   const initials = getUserInitials(profile.name);
   const themeLabel = isNight ? 'Passer en mode jour' : 'Passer en mode nuit';
 
-  return (
-    <div className="top-bar">
-      <button
-        type="button"
-        className="theme-toggle-btn"
-        onClick={toggleTheme}
-        title={themeLabel}
-        aria-label={themeLabel}
-      >
-        {isNight ? <Sun size={18} /> : <Moon size={18} />}
-      </button>
+  useEffect(
+    function () {
+      if (!menuOpen) return;
 
-      <button
-        type="button"
-        className="avatar-trigger-btn"
-        onClick={function () {
-          setPage('profil');
-        }}
-        title={`Profil : ${profile.name}`}
-        aria-label={`Ouvrir le profil de ${profile.name}`}
-      >
-        <div className="ds-avatar">
-          {profile.userPhotoUrl ? <img src={profile.userPhotoUrl} alt={profile.name} /> : initials}
-          <span className="ds-avatar-status" title="Profil actif" />
+      function handleClickOutside(event: MouseEvent) {
+        if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+          setMenuOpen(false);
+        }
+      }
+
+      function handleKeyDown(event: KeyboardEvent) {
+        if (event.key === 'Escape') {
+          setMenuOpen(false);
+        }
+      }
+
+      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('keydown', handleKeyDown);
+      return function () {
+        document.removeEventListener('mousedown', handleClickOutside);
+        document.removeEventListener('keydown', handleKeyDown);
+      };
+    },
+    [menuOpen]
+  );
+
+  function handleNavigateFromMenu(target: 'profil' | 'statistiques') {
+    setPage(target);
+    setMenuOpen(false);
+  }
+
+  return (
+    <header className="app-topbar">
+      <div className="app-topbar-inner">
+        <button
+          type="button"
+          className="topbar-brand"
+          onClick={function () {
+            setPage('dressing');
+          }}
+        >
+          <span className="h2 topbar-brand-text">
+            Dressing <span className="sidebar-brand-accent">Numérique</span>
+          </span>
+        </button>
+
+        <nav className="topbar-tabs" aria-label="Navigation principale">
+          <button
+            type="button"
+            className={`topbar-tab ${page === 'dressing' ? 'active' : ''}`}
+            onClick={function () {
+              setPage('dressing');
+            }}
+          >
+            <Shirt size={16} />
+            <span>Dressing &amp; Studio</span>
+          </button>
+
+          <button
+            type="button"
+            className={`topbar-tab ${page === 'calendrier' ? 'active' : ''}`}
+            onClick={function () {
+              setPage('calendrier');
+            }}
+          >
+            <Calendar size={16} />
+            <span>Agenda &amp; Valises</span>
+          </button>
+        </nav>
+
+        <div className="topbar-actions">
+          <WeatherQuickPopover />
+
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            title={themeLabel}
+            aria-label={themeLabel}
+          >
+            {isNight ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+
+          <div className="popover-anchor" ref={menuRef}>
+            <button
+              type="button"
+              className={`avatar-menu-trigger ${menuOpen ? 'active' : ''}`}
+              onClick={function () {
+                setMenuOpen(!menuOpen);
+              }}
+              aria-expanded={menuOpen}
+              aria-haspopup="menu"
+              aria-label={`Menu de ${profile.name}`}
+            >
+              <div className="ds-avatar ds-avatar-sm">
+                {profile.userPhotoUrl ? <img src={profile.userPhotoUrl} alt={profile.name} /> : initials}
+                <span className="ds-avatar-status" title="Profil actif" />
+              </div>
+              <ChevronDown size={14} className="avatar-chevron" />
+            </button>
+
+            {menuOpen && (
+              <div className="profile-dropdown" role="menu">
+                <div className="profile-dropdown-header">
+                  <div className="list-row-title">{profile.name}</div>
+                  <div className="caption">
+                    {profile.stylePreference} • {wardrobe.length} pièces
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={`profile-dropdown-item ${page === 'profil' ? 'active' : ''}`}
+                  onClick={function () {
+                    handleNavigateFromMenu('profil');
+                  }}
+                >
+                  <User size={16} />
+                  <span>Mon Profil &amp; Configuration IA</span>
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={`profile-dropdown-item ${page === 'statistiques' ? 'active' : ''}`}
+                  onClick={function () {
+                    handleNavigateFromMenu('statistiques');
+                  }}
+                >
+                  <BarChart3 size={16} />
+                  <span>Statistiques &amp; Shopping</span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
-      </button>
-    </div>
+      </div>
+    </header>
   );
 }
-

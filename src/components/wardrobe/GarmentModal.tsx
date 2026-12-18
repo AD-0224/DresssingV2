@@ -1,5 +1,5 @@
 import { ChangeEvent, FormEvent, MouseEvent, useState } from 'react';
-import { Camera, Upload, X } from 'lucide-react';
+import { Camera, Sparkles, Upload, X } from 'lucide-react';
 import {
   Garment,
   GarmentCategory,
@@ -8,7 +8,11 @@ import {
   Occasion,
   Season
 } from '../../types/dressing';
+import { useDressing } from '../../context/DressingContext';
 import { extractDominantHexFromImage } from '../../services/colors/extractDominantHexFromImage';
+import { identifyGarmentFromPhoto } from '../../services/ai/identifyGarmentFromPhoto';
+import { resolveOpenRouterKey } from '../../services/ai/resolveOpenRouterKey';
+import { convertImageUrlToDataUrl } from '../../utils/media/convertImageUrlToDataUrl';
 import { readImageFileAsDataUrl } from '../../utils/media/readImageFileAsDataUrl';
 import { makeGarmentIllustration } from '../../data/initialData';
 import { CameraModal } from './CameraModal';
@@ -54,6 +58,7 @@ const CATEGORY_SHAPE_MAP: Record<GarmentCategory, 'coat' | 'top' | 'pants' | 'sh
 
 export function GarmentModal(props: GarmentModalProps) {
   const { initial, onClose, onSave } = props;
+  const { profile } = useDressing();
 
   const [name, setName] = useState(initial ? initial.name : '');
   const [category, setCategory] = useState<GarmentCategory>(initial ? initial.category : 'Hauts');
@@ -71,12 +76,43 @@ export function GarmentModal(props: GarmentModalProps) {
   );
   const [brand, setBrand] = useState(initial && initial.brand ? initial.brand : '');
   const [cameraOpen, setCameraOpen] = useState(false);
+  const [identifying, setIdentifying] = useState(false);
+  const [aiStatus, setAiStatus] = useState<string | null>(null);
+
+  async function runAiIdentification(photoUrl: string) {
+    if (!photoUrl || identifying) return;
+    setIdentifying(true);
+    setAiStatus('Analyse IA du vêtement…');
+
+    try {
+      const resized = (await convertImageUrlToDataUrl(photoUrl)) || photoUrl;
+      const detected = await identifyGarmentFromPhoto(resized, profile.openRouterApiKey);
+      if (detected) {
+        if (detected.nomVetement) setName(detected.nomVetement);
+        if (detected.categorie) setCategory(detected.categorie);
+        if (detected.couleur) setColorName(detected.couleur);
+        if (detected.couleurHex) setColorHex(detected.couleurHex.toUpperCase());
+        if (detected.saison) setSeason(detected.saison);
+        setAiStatus('Champs pré-remplis automatiquement par l’IA ✓');
+      } else {
+        setAiStatus('Mode local : couleur dominante extraite (ajoutez une clé OpenRouter dans Profil pour l’identification IA).');
+      }
+    } finally {
+      setIdentifying(false);
+    }
+  }
 
   async function applyPhotoDataUrl(dataUrl: string) {
     setImageUrl(dataUrl);
     const dominantColor = await extractDominantHexFromImage(dataUrl);
     setColorHex(dominantColor);
     setColorName(`Teinte extraite (${dominantColor})`);
+
+    if (resolveOpenRouterKey(profile.openRouterApiKey)) {
+      await runAiIdentification(dataUrl);
+    } else {
+      setAiStatus('Couleur dominante extraite automatiquement.');
+    }
   }
 
   async function handleImageFileChange(event: ChangeEvent<HTMLInputElement>) {
@@ -147,7 +183,7 @@ export function GarmentModal(props: GarmentModalProps) {
             </div>
 
             <div className="stack-xs btn-grow">
-              <p className="form-label">Photo du vêtement (extraction couleur auto)</p>
+              <p className="form-label">Photo du vêtement (couleur &amp; identification IA)</p>
               <div className="row-wrap">
                 <button
                   type="button"
@@ -162,7 +198,20 @@ export function GarmentModal(props: GarmentModalProps) {
                   <Upload size={14} /> Importer une image
                   <input type="file" accept="image/*" hidden onChange={handleImageFileChange} />
                 </label>
+                {imageUrl && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    disabled={identifying}
+                    onClick={function () {
+                      runAiIdentification(imageUrl);
+                    }}
+                  >
+                    <Sparkles size={14} /> {identifying ? 'Analyse…' : 'Identifier par IA'}
+                  </button>
+                )}
               </div>
+              {aiStatus && <p className="caption">{aiStatus}</p>}
             </div>
           </div>
 

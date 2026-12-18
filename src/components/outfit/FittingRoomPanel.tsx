@@ -37,9 +37,8 @@ export function FittingRoomPanel(props: FittingRoomPanelProps) {
   } = props;
 
   return (
-    <div className="card stack-md">
+    <div className="stack-sm">
       <div className="row-between">
-        <h2 className="h2">2. Avatar entier (tête aux pieds)</h2>
         <div className="row-wrap">
           <button
             type="button"
@@ -60,31 +59,33 @@ export function FittingRoomPanel(props: FittingRoomPanelProps) {
             Avatar Homme
           </button>
         </div>
-      </div>
 
-      <div className="row-wrap">
-        <button
-          type="button"
-          className="btn btn-secondary btn-sm"
-          onClick={function () {
-            onOpenCamera('selfie');
-          }}
-        >
-          <Camera size={14} /> Prendre ma photo
-        </button>
-        <button
-          type="button"
-          className="btn btn-secondary btn-sm"
-          onClick={function () {
-            onOpenCamera('outfit');
-          }}
-        >
-          <Camera size={14} /> Photo d’une tenue
-        </button>
-        <label className="btn btn-secondary btn-sm">
-          <Upload size={14} /> Importer photo
-          <input type="file" accept="image/*" hidden onChange={onUploadPhoto} />
-        </label>
+        <div className="row-wrap">
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={function () {
+              onOpenCamera('selfie');
+            }}
+            title="Prendre ma photo"
+          >
+            <Camera size={14} /> Ma photo
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={function () {
+              onOpenCamera('outfit');
+            }}
+            title="Photographier une tenue"
+          >
+            <Camera size={14} /> Tenue
+          </button>
+          <label className="btn btn-secondary btn-sm">
+            <Upload size={14} /> Importer
+            <input type="file" accept="image/*" hidden onChange={onUploadPhoto} />
+          </label>
+        </div>
       </div>
 
       <div className="fitting-booth">
@@ -96,7 +97,7 @@ export function FittingRoomPanel(props: FittingRoomPanelProps) {
         </div>
 
         <div className="fitting-slots-col">
-          <div className="caption">Tenue sélectionnée (haut → bas)</div>
+          <div className="caption">Sélection (haut → bas)</div>
 
           {slots.map(function (slot) {
             return (
@@ -110,7 +111,7 @@ export function FittingRoomPanel(props: FittingRoomPanelProps) {
                     </div>
                   </>
                 ) : (
-                  <div className="caption">{slot.label} : non sélectionné</div>
+                  <div className="caption">{slot.label} : vide</div>
                 )}
               </div>
             );
@@ -132,9 +133,7 @@ export function FittingRoomPanel(props: FittingRoomPanelProps) {
         disabled={tryOnLoading || !canRunTryOn}
       >
         <Wand2 size={16} />
-        {tryOnLoading
-          ? 'Habillage de l’avatar en cours…'
-          : 'Habiller l’avatar avec cette tenue (IA)'}
+        {tryOnLoading ? 'Habillage de l’avatar en cours…' : 'Habiller l’avatar (Essayage IA)'}
       </button>
 
       {tryOnResult && (
@@ -148,4 +147,3 @@ export function FittingRoomPanel(props: FittingRoomPanelProps) {
     </div>
   );
 }
-

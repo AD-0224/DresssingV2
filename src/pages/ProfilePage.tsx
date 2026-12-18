@@ -1,5 +1,5 @@
 import { ChangeEvent, FormEvent, useState } from 'react';
-import { Camera, RotateCcw, Save, Upload, User } from 'lucide-react';
+import { ArrowLeft, Camera, Eye, EyeOff, KeyRound, RotateCcw, Save, Upload, User } from 'lucide-react';
 import { UserProfile } from '../types/dressing';
 import { useDressing } from '../context/DressingContext';
 import { searchCityCoordinates } from '../services/weather/searchCityCoordinates';
@@ -10,11 +10,12 @@ import { CameraModal } from '../components/wardrobe/CameraModal';
 const STYLES: UserProfile['stylePreference'][] = ['Minimaliste', 'Chic', 'Streetwear', 'Classique'];
 
 export function ProfilePage() {
-  const { profile, saveProfile, resetAllData } = useDressing();
+  const { profile, saveProfile, resetAllData, setPage } = useDressing();
 
   const [form, setForm] = useState<UserProfile>(profile);
   const [savedNotice, setSavedNotice] = useState(false);
   const [cameraOpen, setCameraOpen] = useState(false);
+  const [showApiKey, setShowApiKey] = useState(false);
 
   async function handlePhotoFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -50,7 +51,21 @@ export function ProfilePage() {
 
   return (
     <div>
-      <PageHeader kicker="COMPTE & PRÉFÉRENCES" title="Mon Profil & Configuration IA" />
+      <PageHeader
+        kicker="COMPTE & PRÉFÉRENCES"
+        title="Mon Profil & Configuration IA"
+        actions={
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={function () {
+              setPage('dressing');
+            }}
+          >
+            <ArrowLeft size={14} /> Retour au Dressing
+          </button>
+        }
+      />
 
       <form onSubmit={handleSubmit} className="profile-form">
         <section className="card stack-md">
@@ -236,6 +251,39 @@ export function ProfilePage() {
                 </button>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="card stack-sm">
+          <div className="row-inline">
+            <KeyRound size={18} />
+            <h2 className="h2">Clé API OpenRouter (optionnelle)</h2>
+          </div>
+          <p className="caption">
+            Active l’essayage virtuel IA, la colorimétrie 3 photos et l’identification automatique de vêtements. Stockée uniquement localement dans votre navigateur.
+          </p>
+
+          <div className="row-inline">
+            <input
+              type={showApiKey ? 'text' : 'password'}
+              className="input-field btn-grow"
+              placeholder="sk-or-v1-… (laisser vide pour utiliser .env ou le mode local)"
+              value={form.openRouterApiKey}
+              autoComplete="off"
+              onChange={function (e) {
+                setForm({ ...form, openRouterApiKey: e.target.value });
+              }}
+            />
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={function () {
+                setShowApiKey(!showApiKey);
+              }}
+              aria-label={showApiKey ? 'Masquer la clé API' : 'Afficher la clé API'}
+            >
+              {showApiKey ? <EyeOff size={15} /> : <Eye size={15} />}
+            </button>
           </div>
         </section>
 

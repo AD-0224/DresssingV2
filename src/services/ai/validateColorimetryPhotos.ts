@@ -5,13 +5,34 @@ import {
   resolveOpenRouterKey
 } from './resolveOpenRouterKey';
 
-const OPENROUTER_DECISIONS_ENDPOINT = 'https://openrouter.ai/api/v1/alpha/decisions';
+// Endpoint exact OpenRouter Alpha Decisions (sans /v1/)
+const OPENROUTER_DECISIONS_ENDPOINT = 'https://openrouter.ai/api/alpha/decisions';
 
 export interface PhotoValidationResult {
   isValid: boolean;
   fullBodyValid: boolean;
   faceValid: boolean;
   wristValid: boolean;
+  error?: string;
+  authError?: boolean;
+}
+
+function extractAxiosErrorDetail(err: unknown): { message: string; isAuth: boolean } {
+  if (axios.isAxiosError(err)) {
+    const status = err.response?.status;
+    const apiMsg =
+      err.response?.data?.error?.message ||
+      err.response?.data?.message ||
+      err.message ||
+      'Erreur réseau';
+    const isAuth = status === 401 || status === 403;
+    const prefix = status ? `OpenRouter (HTTP ${status})` : 'Erreur réseau OpenRouter';
+    return { message: `${prefix} : ${apiMsg}`, isAuth };
+  }
+  return {
+    message: err instanceof Error ? err.message : 'Erreur inconnue lors de la validation photo.',
+    isAuth: false
+  };
 }
 
 export async function validateColorimetryPhotos(
@@ -19,8 +40,25 @@ export async function validateColorimetryPhotos(
   apiKey?: string
 ): Promise<PhotoValidationResult> {
   const resolvedKey = resolveOpenRouterKey(apiKey);
-  if (!resolvedKey || imageUrls.length < 3) {
-    return { isValid: false, fullBodyValid: false, faceValid: false, wristValid: false };
+  if (!resolvedKey) {
+    return {
+      isValid: false,
+      fullBodyValid: false,
+      faceValid: false,
+      wristValid: false,
+      authError: true,
+      error: 'Aucune clé API OpenRouter détectée (.env ou Profil).'
+    };
+  }
+
+  if (imageUrls.length < 3) {
+    return {
+      isValid: false,
+      fullBodyValid: false,
+      faceValid: false,
+      wristValid: false,
+      error: 'Veuillez fournir les 3 photos demandées.'
+    };
   }
 
   let result: PhotoValidationResult = {
@@ -44,15 +82,18 @@ export async function validateColorimetryPhotos(
       questions: {
         photo_entiere: {
           type: 'noul',
-          instructions: "Évalue uniquement l'Image 1 : montre-t-elle une vraie personne humaine en plein pied (de la tête aux pieds) ?",
+          instructions:
+            "Évalue uniquement l'Image 1 : montre-t-elle une vraie personne humaine en plein pied (de la tête aux pieds) ?",
           criteria: {
             true: "L'Image 1 est une vraie photo montrant un humain entier debout.",
-            false: "L'Image 1 ne montre pas un humain entier (corps coupé, portrait seul, dessin, animal ou objet)."
+            false:
+              "L'Image 1 ne montre pas un humain entier (corps coupé, portrait seul, dessin, animal ou objet)."
           }
         },
         photo_visage: {
           type: 'noul',
-          instructions: "Évalue uniquement l'Image 2 : montre-t-elle un vrai visage humain net et dégagé ?",
+          instructions:
+            "Évalue uniquement l'Image 2 : montre-t-elle un vrai visage humain net et dégagé ?",
           criteria: {
             true: "L'Image 2 est une vraie photo où le visage humain est clairement visible.",
             false: "L'Image 2 ne montre pas un visage humain net ou réel."
@@ -60,7 +101,8 @@ export async function validateColorimetryPhotos(
         },
         photo_poignet: {
           type: 'noul',
-          instructions: "Évalue uniquement l'Image 3 : montre-t-elle l'intérieur d'un vrai poignet ou avant-bras humain ?",
+          instructions:
+            "Évalue uniquement l'Image 3 : montre-t-elle l'intérieur d'un vrai poignet ou avant-bras humain ?",
           criteria: {
             true: "L'Image 3 montre de près un poignet humain avec la peau et les veines visibles.",
             false: "L'Image 3 ne montre pas un poignet humain réel."
@@ -91,8 +133,16 @@ export async function validateColorimetryPhotos(
       faceValid,
       wristValid
     };
-  } catch {
-    result = { isValid: false, fullBodyValid: false, faceValid: false, wristValid: false };
+  } catch (err) {
+    const detail = extractAxiosErrorDetail(err);
+    result = {
+      isValid: false,
+      fullBodyValid: false,
+      faceValid: false,
+      wristValid: false,
+      error: detail.message,
+      authError: detail.isAuth
+    };
   } finally {
     // Fin de validation des 3 photos
   }

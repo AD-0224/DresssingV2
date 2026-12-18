@@ -1,4 +1,4 @@
-import { BarChart3, ExternalLink, ShoppingBag, Tag } from 'lucide-react';
+import { ArrowLeft, BarChart3, ExternalLink, ShoppingBag, Tag } from 'lucide-react';
 import { GarmentCategory, Occasion } from '../types/dressing';
 import { useDressing } from '../context/DressingContext';
 import { getUnusedGarmentsForResale } from '../domain/stylist/getUnusedGarmentsForResale';
@@ -10,7 +10,7 @@ import { ShoppingCard } from '../components/wardrobe/ShoppingCard';
 const OCCASIONS: Occasion[] = ['Travail', 'Week-end', 'Sport', 'Soirée', 'Voyage'];
 
 export function StatsShoppingPage() {
-  const { wardrobe, recommendations } = useDressing();
+  const { wardrobe, recommendations, setPage } = useDressing();
 
   const totalGarments = wardrobe.length || 1;
   const unusedGarments = getUnusedGarmentsForResale(wardrobe);
@@ -46,6 +46,17 @@ export function StatsShoppingPage() {
       <PageHeader
         kicker="ANALYSE & ÉCONOMIES"
         title="Statistiques, Revente & Shopping Anti-Doublon"
+        actions={
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            onClick={function () {
+              setPage('dressing');
+            }}
+          >
+            <ArrowLeft size={14} /> Retour au Dressing
+          </button>
+        }
       />
 
       <div className="two-col-grid section-block">
