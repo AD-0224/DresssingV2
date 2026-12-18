@@ -1,16 +1,19 @@
 /* ==========================================================================
-   W3C DESIGN TOKENS — DRESSING NUMÉRIQUE (Design System Studio)
+   W3C DESIGN TOKENS — DRESSING NUMÉRIQUE (Mode Jour & Mode Nuit)
+   Source synchronisée avec src/styles/design-system.css
    ========================================================================== */
 
 :root {
-  /* Surfaces & Fonds */
+  color-scheme: light;
+
+  /* Surfaces & Fonds (Mode Jour — Ivory & Soft Linen) */
   --ds-bg-canvas: #FAF7F2;          /* Ivory Whisper */
   --ds-bg-surface: #F6F0E6;         /* Soft Linen */
   --ds-bg-elevated: #EFE3CE;        /* Vanilla Cream */
   --ds-border-subtle: #E0D1B8;      /* Oatmeal */
   --ds-border-strong: #3B322C;      /* Moka Profond */
 
-  /* Textes (WCAG AA vérifiés) */
+  /* Textes (WCAG AA/AAA vérifiés) */
   --ds-text-primary: #3B322C;       /* Contraste 11.4:1 sur Canvas */
   --ds-text-secondary: #685C54;     /* Contraste 5.5:1 sur Canvas */
   --ds-text-muted: #7A6E65;
@@ -21,11 +24,14 @@
   --ds-on-action-primary: #FFFFFF;
   --ds-accent-secondary: #C8B39A;   /* Sandy Beige */
   --ds-accent-warm: #B87256;        /* Terracotta Douce */
+  --ds-overlay-surface: rgba(250, 247, 242, 0.88);
+  --ds-overlay-elevated: rgba(239, 227, 206, 0.82);
 
   /* Statuts */
-  --ds-status-success: #4D6B48;
-  --ds-status-warning: #A6652E;
-  --ds-status-danger: #9E3B3B;
+  --ds-status-success: #4D6B48;     /* Sauge profonde */
+  --ds-status-warning: #A6652E;     /* Ambre chaud */
+  --ds-status-danger: #9E3B3B;      /* Bordeaux doux */
+  --ds-status-info: #B87256;        /* Terracotta éditoriale */
 
   /* Typographie */
   --ds-font-heading: 'Cormorant Garamond', Georgia, serif;
@@ -44,5 +50,38 @@
 
   /* Transitions */
   --ds-duration-fast: 160ms;
+  --ds-duration-normal: 240ms;
   --ds-ease-standard: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+:root.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces & Fonds (Mode Nuit — Moka Profond) */
+  --ds-bg-canvas: #1E1916;
+  --ds-bg-surface: #28221E;
+  --ds-bg-elevated: #342C27;
+  --ds-border-subtle: #473D36;
+  --ds-border-strong: #E0D1B8;
+
+  /* Textes */
+  --ds-text-primary: #FAF7F2;
+  --ds-text-secondary: #D4C7B8;
+  --ds-text-muted: #A99B8D;
+
+  /* Actions & Accents */
+  --ds-action-primary: #B09782;
+  --ds-action-primary-hover: #C8B39A;
+  --ds-on-action-primary: #1E1916;
+  --ds-accent-secondary: #826D5C;
+  --ds-accent-warm: #D48E72;
+  --ds-overlay-surface: rgba(30, 25, 22, 0.86);
+  --ds-overlay-elevated: rgba(40, 34, 30, 0.82);
+
+  /* Statuts */
+  --ds-status-success: #86B37E;
+  --ds-status-warning: #E09B5A;
+  --ds-status-danger: #E07A7A;
+  --ds-status-info: #D48E72;
 }

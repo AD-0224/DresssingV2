@@ -1,7 +1,3 @@
-export interface WeatherData{
-  isDay? : boolean;
-}
-
 export type GarmentCategory =
   | 'Hauts'
   | 'Bas'
@@ -13,6 +9,14 @@ export type GarmentCategory =
 export type Occasion = 'Travail' | 'Week-end' | 'Sport' | 'Soirée' | 'Voyage';
 
 export type Season = 'Printemps' | 'Été' | 'Automne' | 'Hiver' | 'Toutes saisons';
+
+export type GenderFilter = 'Femme' | 'Homme' | 'Tout';
+
+export type GarmentGender = 'Femme' | 'Homme' | 'Mixte';
+
+export type DayContextMode = 'auto' | 'lundi' | 'weekend' | 'ferie' | 'vacances';
+
+export type HarmonyMode = 'analogic' | 'monochrome' | 'complement' | 'triad';
 
 export type MaterialType =
   | 'Coton'
@@ -29,7 +33,7 @@ export interface Garment {
   id: string;
   name: string;
   category: GarmentCategory;
-  gender?: 'Femme' | 'Homme' | 'Mixte';
+  gender?: GarmentGender;
   colorHex: string;
   colorName: string;
   material: MaterialType;
@@ -66,19 +70,6 @@ export interface CalendarEvent {
   isHoliday?: boolean;
 }
 
-export interface TripPlan {
-  id: string;
-  destination: string;
-  startDate: string;
-  days: number;
-  style: Occasion;
-  weatherSummary?: string;
-  avgTemp?: number;
-  hasRain?: boolean;
-  packedGarmentIds: string[];
-  aiChecklist?: string;
-}
-
 export interface UserProfile {
   name: string;
   city: string;
@@ -96,6 +87,14 @@ export interface UserProfile {
   openRouterApiKey: string;
 }
 
+export interface DailyForecastItem {
+  date: string;
+  tempMax: number;
+  tempMin: number;
+  precipitationSum: number;
+  weatherCode: number;
+}
+
 export interface WeatherData {
   city: string;
   temperature: number;
@@ -105,13 +104,14 @@ export interface WeatherData {
   weatherCode: number;
   description: string;
   isDay?: boolean;
-  dailyForecast: Array<{
-    date: string;
-    tempMax: number;
-    tempMin: number;
-    precipitationSum: number;
-    weatherCode: number;
-  }>;
+  dailyForecast: DailyForecastItem[];
+}
+
+export interface CitySuggestion {
+  name: string;
+  country?: string;
+  latitude: number;
+  longitude: number;
 }
 
 export interface ColorHarmonyItem {
@@ -135,6 +135,10 @@ export interface StoreProduct {
   rating?: { rate: number; count: number };
 }
 
+export interface RecommendedProduct extends StoreProduct {
+  gapReason: string;
+}
+
 export interface AISkill {
   id: string;
   name: string;
@@ -151,6 +155,38 @@ export interface ChatMessage {
   timestamp: string;
   skillUsed?: string;
   imageUrl?: string;
+}
+
+export interface IdentifiedGarment {
+  nomVetement: string;
+  categorie: GarmentCategory;
+  couleur: string;
+  saison: Season;
+  couleurHex: string;
+}
+
+export interface ColorimetryColor {
+  nom: string;
+  hex: string;
+  role: 'neutre_60' | 'principale_30' | 'accent_10';
+  saison_meteo: 'toute_lannee' | 'printemps_ete' | 'automne_hiver';
+}
+
+export interface ColorimetryResult {
+  analyse_physique: Record<string, unknown>;
+  resultat_dressing: {
+    saison: string;
+    sous_saison: string;
+    vos_couleurs: string;
+    couleurs_basiques: string;
+    couleurs_a_eviter_resume: string;
+    couleurs_recommandees: ColorimetryColor[];
+    couleurs_a_eviter: Array<{ nom: string; hex: string; raison: string }>;
+    metaux_recommandes: string[];
+    maquillage: Record<string, string>;
+    cheveux: Record<string, string>;
+    accessoires: Record<string, string>;
+  };
 }
 
 export type AppPage =

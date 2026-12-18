@@ -1,62 +1,32 @@
 import { ChangeEvent, FormEvent, useState } from 'react';
 import { Camera, RotateCcw, Save, Upload, User } from 'lucide-react';
 import { UserProfile } from '../types/dressing';
-import { searchCityCoordinates } from '../services/weatherApi';
-import { CameraModal } from '../components/CameraModal';
-
-/**
- * Props (paramètres) reçus par la page de profil utilisateur.
- */
-interface ProfilePageProps {
-  profile: UserProfile;
-  onSaveProfile: (p: UserProfile) => void;
-  onResetAllData: () => void;
-}
+import { useDressing } from '../context/DressingContext';
+import { searchCityCoordinates } from '../services/weather/searchCityCoordinates';
+import { readImageFileAsDataUrl } from '../utils/media/readImageFileAsDataUrl';
+import { PageHeader } from '../components/layout/PageHeader';
+import { CameraModal } from '../components/wardrobe/CameraModal';
 
 const STYLES: UserProfile['stylePreference'][] = ['Minimaliste', 'Chic', 'Streetwear', 'Classique'];
 
-/**
- * Composant `ProfilePage` (déclaré avec une fonction classique `function`).
- * Permet de modifier les informations personnelles, les mensurations et la photo d'avatar.
- */
-export function ProfilePage(props: ProfilePageProps) {
-  const { profile, onSaveProfile, onResetAllData } = props;
+export function ProfilePage() {
+  const { profile, saveProfile, resetAllData } = useDressing();
 
-  // --- 1. ÉTATS LOCAUX (useState) ---
-  // Copie locale du profil pour pouvoir modifier les champs avant de cliquer sur "Enregistrer"
   const [form, setForm] = useState<UserProfile>(profile);
-  // Affiche un message "Profil enregistré ✓" pendant 3 secondes après la sauvegarde
   const [savedNotice, setSavedNotice] = useState(false);
-  // Contrôle l'ouverture de la modale caméra
   const [cameraOpen, setCameraOpen] = useState(false);
 
-  // --- 2. FONCTIONS DE GESTION ---
-
-  /**
-   * Lit un fichier photo choisi par l'utilisateur et le met dans `form.userPhotoUrl`.
-   */
-  function handlePhotoFile(event: ChangeEvent<HTMLInputElement>) {
-    const files = event.target.files;
-    if (!files || files.length === 0) {
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = function () {
-      const dataUrl = String(reader.result);
-      setForm(function (previousForm) {
-        return { ...previousForm, userPhotoUrl: dataUrl };
-      });
-    };
-    reader.readAsDataURL(files[0]);
+  async function handlePhotoFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const dataUrl = await readImageFileAsDataUrl(file);
+    setForm(function (prev) {
+      return { ...prev, userPhotoUrl: dataUrl };
+    });
   }
 
-  /**
-   * Enregistre le profil : si la ville a changé, on cherche ses coordonnées GPS avant de sauvegarder.
-   */
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-
     let updatedProfile: UserProfile = { ...form };
 
     if (form.city !== profile.city) {
@@ -71,40 +41,20 @@ export function ProfilePage(props: ProfilePageProps) {
       }
     }
 
-    onSaveProfile(updatedProfile);
+    saveProfile(updatedProfile);
     setSavedNotice(true);
-    setTimeout(function () {
+    window.setTimeout(function () {
       setSavedNotice(false);
     }, 3000);
   }
 
-  function handleOpenCamera() {
-    setCameraOpen(true);
-  }
-
-  function handleCloseCamera() {
-    setCameraOpen(false);
-  }
-
-  function handleCameraCapture(dataUrl: string) {
-    setForm(function (previousForm) {
-      return { ...previousForm, userPhotoUrl: dataUrl };
-    });
-    setCameraOpen(false);
-  }
-
-  // --- 3. RENDU VISUEL (JSX) ---
   return (
     <div>
-      <header style={{ marginBottom: 24 }}>
-        <p className="caption">COMPTE &amp; PRÉFÉRENCES</p>
-        <h1 className="h1">Mon Profil &amp; Configuration IA</h1>
-      </header>
+      <PageHeader kicker="COMPTE & PRÉFÉRENCES" title="Mon Profil & Configuration IA" />
 
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 820 }}>
-        {/* Bloc 1 : Informations générales et style */}
-        <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <form onSubmit={handleSubmit} className="profile-form">
+        <section className="card stack-md">
+          <div className="row-inline">
             <User size={18} />
             <h2 className="h2">Informations &amp; Style</h2>
           </div>
@@ -115,8 +65,8 @@ export function ProfilePage(props: ProfilePageProps) {
               <input
                 className="input-field"
                 value={form.name}
-                onChange={function (event) {
-                  setForm({ ...form, name: event.target.value });
+                onChange={function (e) {
+                  setForm({ ...form, name: e.target.value });
                 }}
               />
             </div>
@@ -126,8 +76,8 @@ export function ProfilePage(props: ProfilePageProps) {
               <input
                 className="input-field"
                 value={form.city}
-                onChange={function (event) {
-                  setForm({ ...form, city: event.target.value });
+                onChange={function (e) {
+                  setForm({ ...form, city: e.target.value });
                 }}
               />
             </div>
@@ -139,11 +89,8 @@ export function ProfilePage(props: ProfilePageProps) {
               <select
                 className="select-field"
                 value={form.stylePreference}
-                onChange={function (event) {
-                  setForm({
-                    ...form,
-                    stylePreference: event.target.value as UserProfile['stylePreference']
-                  });
+                onChange={function (e) {
+                  setForm({ ...form, stylePreference: e.target.value as UserProfile['stylePreference'] });
                 }}
               >
                 {STYLES.map(function (styleName) {
@@ -161,28 +108,27 @@ export function ProfilePage(props: ProfilePageProps) {
               <input
                 className="input-field"
                 value={form.morphology}
-                onChange={function (event) {
-                  setForm({ ...form, morphology: event.target.value });
+                onChange={function (e) {
+                  setForm({ ...form, morphology: e.target.value });
                 }}
               />
             </div>
           </div>
         </section>
 
-        {/* Bloc 2 : Mensurations */}
-        <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <section className="card stack-md">
           <h2 className="h2">Mensurations</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12 }}>
+          <div className="measurements-grid">
             <div className="form-group">
               <label className="form-label">Taille (cm)</label>
               <input
                 type="number"
                 className="input-field"
                 value={form.measurements.heightCm}
-                onChange={function (event) {
+                onChange={function (e) {
                   setForm({
                     ...form,
-                    measurements: { ...form.measurements, heightCm: Number(event.target.value) }
+                    measurements: { ...form.measurements, heightCm: Number(e.target.value) }
                   });
                 }}
               />
@@ -193,10 +139,10 @@ export function ProfilePage(props: ProfilePageProps) {
               <input
                 className="input-field"
                 value={form.measurements.topSize}
-                onChange={function (event) {
+                onChange={function (e) {
                   setForm({
                     ...form,
-                    measurements: { ...form.measurements, topSize: event.target.value }
+                    measurements: { ...form.measurements, topSize: e.target.value }
                   });
                 }}
               />
@@ -207,10 +153,10 @@ export function ProfilePage(props: ProfilePageProps) {
               <input
                 className="input-field"
                 value={form.measurements.bottomSize}
-                onChange={function (event) {
+                onChange={function (e) {
                   setForm({
                     ...form,
-                    measurements: { ...form.measurements, bottomSize: event.target.value }
+                    measurements: { ...form.measurements, bottomSize: e.target.value }
                   });
                 }}
               />
@@ -222,10 +168,10 @@ export function ProfilePage(props: ProfilePageProps) {
                 type="number"
                 className="input-field"
                 value={form.measurements.shoeSize}
-                onChange={function (event) {
+                onChange={function (e) {
                   setForm({
                     ...form,
-                    measurements: { ...form.measurements, shoeSize: Number(event.target.value) }
+                    measurements: { ...form.measurements, shoeSize: Number(e.target.value) }
                   });
                 }}
               />
@@ -233,9 +179,8 @@ export function ProfilePage(props: ProfilePageProps) {
           </div>
         </section>
 
-        {/* Bloc 3 : Photo pour l'essayage virtuel */}
-        <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <section className="card stack-sm">
+          <div className="row-inline">
             <Camera size={18} />
             <h2 className="h2">Ma photo pour l’essayage virtuel</h2>
           </div>
@@ -243,37 +188,25 @@ export function ProfilePage(props: ProfilePageProps) {
             Prenez-vous en photo avec votre appareil photo ou importez un portrait pour les simulations d’essayage.
           </p>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-            <div
-              style={{
-                width: 96,
-                height: 120,
-                borderRadius: 12,
-                background: 'var(--bg-elevated)',
-                border: '1px solid var(--border-subtle)',
-                overflow: 'hidden',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textAlign: 'center',
-                padding: 6
-              }}
-            >
+          <div className="row-wrap">
+            <div className="photo-preview-box">
               {form.userPhotoUrl ? (
-                <img
-                  src={form.userPhotoUrl}
-                  alt="Portrait utilisateur"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                />
+                <img src={form.userPhotoUrl} alt="Portrait utilisateur" />
               ) : (
                 <span className="caption">Aucune photo</span>
               )}
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <button type="button" className="btn btn-primary btn-sm" onClick={handleOpenCamera}>
-                  <Camera size={14} /> Prendre une photo (Caméra)
+            <div className="stack-sm">
+              <div className="row-wrap">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={function () {
+                    setCameraOpen(true);
+                  }}
+                >
+                  <Camera size={14} /> Prendre une photo
                 </button>
                 <label className="btn btn-secondary btn-sm">
                   <Upload size={14} /> Importer une photo
@@ -281,7 +214,7 @@ export function ProfilePage(props: ProfilePageProps) {
                 </label>
               </div>
 
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+              <div className="row-wrap">
                 <span className="caption">Ou choisir un avatar :</span>
                 <button
                   type="button"
@@ -306,13 +239,12 @@ export function ProfilePage(props: ProfilePageProps) {
           </div>
         </section>
 
-        {/* Boutons de réinitialisation et de sauvegarde */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-          <button type="button" className="btn btn-danger" onClick={onResetAllData}>
+        <div className="row-between">
+          <button type="button" className="btn btn-danger" onClick={resetAllData}>
             <RotateCcw size={15} /> Réinitialiser les données de démo
           </button>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="row-inline">
             {savedNotice && <span className="badge badge-sage">Profil enregistré ✓</span>}
             <button type="submit" className="btn btn-primary">
               <Save size={16} /> Enregistrer le profil
@@ -321,13 +253,19 @@ export function ProfilePage(props: ProfilePageProps) {
         </div>
       </form>
 
-      {/* Modale caméra affichée uniquement si `cameraOpen` est true */}
       {cameraOpen && (
         <CameraModal
           title="Prendre ma photo de profil"
           initialFacingMode="user"
-          onCapture={handleCameraCapture}
-          onClose={handleCloseCamera}
+          onCapture={function (dataUrl) {
+            setForm(function (prev) {
+              return { ...prev, userPhotoUrl: dataUrl };
+            });
+            setCameraOpen(false);
+          }}
+          onClose={function () {
+            setCameraOpen(false);
+          }}
         />
       )}
     </div>

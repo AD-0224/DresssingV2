@@ -446,17 +446,134 @@ h3, .h3 {
 .input-field, .select-field, .textarea-field, .ds-input, .ds-select {
   width: 100%;
   padding: 10px 14px;
-  background-color: #FFFFFF;
+  background-color: var(--ds-bg-surface);
   border: 1px solid var(--ds-border-subtle);
   border-radius: var(--ds-radius-sm);
   font-family: var(--ds-font-body);
   font-size: 14px;
   color: var(--ds-text-primary);
+  box-shadow: var(--ds-shadow-xs);
   transition: var(--transition-smooth);
 }
 
 .input-field, .select-field, .ds-input, .ds-select {
   height: 42px;
+}
+
+.select-field, .ds-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  font-weight: 500;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 15px 15px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%233B322C' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+}
+
+:root.dark .select-field,
+:root.dark .ds-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23FAF7F2' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+}
+
+.select-field:hover:not(:disabled),
+.ds-select:hover:not(:disabled) {
+  background-color: var(--ds-bg-elevated);
+  border-color: var(--ds-action-primary);
+}
+
+.select-field option,
+.ds-select option {
+  background-color: var(--ds-bg-surface);
+  color: var(--ds-text-primary);
+}
+
+@supports (appearance: base-select) {
+  select.select-field,
+  select.ds-select,
+  select.select-field::picker(select),
+  select.ds-select::picker(select) {
+    appearance: base-select;
+  }
+
+  select.select-field,
+  select.ds-select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 14px;
+    background-image: none;
+  }
+
+  select.select-field:open,
+  select.ds-select:open {
+    border-color: var(--ds-action-primary);
+    background-color: var(--ds-bg-elevated);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ds-action-primary) 20%, transparent);
+  }
+
+  select.select-field::picker-icon,
+  select.ds-select::picker-icon {
+    color: var(--ds-action-primary);
+    margin-inline-start: auto;
+    transition: transform var(--ds-duration-fast) var(--ds-ease-standard);
+  }
+
+  select.select-field:open::picker-icon,
+  select.ds-select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+
+  select.select-field::picker(select),
+  select.ds-select::picker(select) {
+    background-color: var(--ds-bg-canvas);
+    color: var(--ds-text-primary);
+    border: 1px solid var(--ds-border-subtle);
+    border-radius: var(--ds-radius-md);
+    box-shadow: var(--ds-shadow-md);
+    padding: 6px;
+    margin-block: 6px;
+    min-width: anchor-size(width);
+  }
+
+  select.select-field option,
+  select.ds-select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: calc(var(--ds-radius-sm) - 2px);
+    background-color: transparent;
+    color: var(--ds-text-primary);
+    font-family: var(--ds-font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
+  }
+
+  select.select-field option:hover,
+  select.select-field option:focus-visible,
+  select.ds-select option:hover,
+  select.ds-select option:focus-visible {
+    background-color: var(--ds-bg-elevated);
+  }
+
+  select.select-field option:checked,
+  select.ds-select option:checked {
+    background-color: color-mix(in oklab, var(--ds-action-primary) 15%, var(--ds-bg-surface));
+    font-weight: 600;
+  }
+
+  select.select-field option::checkmark,
+  select.ds-select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+    color: var(--ds-action-primary);
+    font-weight: 700;
+  }
 }
 
 .textarea-field {
@@ -468,7 +585,7 @@ h3, .h3 {
   outline: none;
   border-color: var(--ds-action-primary);
   background-color: var(--ds-bg-canvas);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-action-primary) 18%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ds-action-primary) 20%, transparent);
 }
 
 /* Pill Tabs */
