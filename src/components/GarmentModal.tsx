@@ -203,7 +203,7 @@ export function GarmentModal(props: GarmentModalProps) {
                 width: 82,
                 height: 102,
                 borderRadius: 10,
-                background: '#fff',
+                background: 'var(--ds-bg-surface)',
                 border: '1px solid var(--border-subtle)',
                 overflow: 'hidden',
                 display: 'flex',

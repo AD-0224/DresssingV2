@@ -507,7 +507,7 @@ export function OutfitCreatorPage(props: OutfitCreatorPageProps) {
               <div
                 style={{
                   position: 'relative',
-                  background: '#FAF7F2',
+                  background: 'var(--ds-bg-canvas)',
                   borderRadius: 12,
                   border: '1px solid var(--ds-border-subtle)',
                   overflow: 'hidden',
@@ -554,7 +554,7 @@ export function OutfitCreatorPage(props: OutfitCreatorPageProps) {
                         alignItems: 'center',
                         gap: 8,
                         padding: 8,
-                        background: '#FFFFFF',
+                        background: 'var(--ds-bg-surface)',
                         borderRadius: 10,
                         border: '1px solid var(--ds-border-subtle)',
                         minWidth: 0,
@@ -594,7 +594,7 @@ export function OutfitCreatorPage(props: OutfitCreatorPageProps) {
                       alignItems: 'center',
                       gap: 8,
                       padding: 8,
-                      background: '#fff',
+                      background: 'var(--ds-bg-surface)',
                       borderRadius: 10,
                       border: '1px solid var(--ds-action-primary)',
                       minWidth: 0

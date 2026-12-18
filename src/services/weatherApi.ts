@@ -66,7 +66,7 @@ export async function fetchWeather(
       params: {
         latitude,
         longitude,
-        current: 'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code',
+        current: 'temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,is_day',
         daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum',
         timezone: 'auto',
         forecast_days: 7
@@ -81,6 +81,7 @@ export async function fetchWeather(
     return {
       city,
       temperature: Math.round(current.temperature_2m ?? 9),
+      isDay:current.is_day === undefined ? undefined : Boolean(current.is_day),
       apparentTemperature: Math.round(current.apparent_temperature ?? 7),
       humidity: Math.round(current.relative_humidity_2m ?? 75),
       precipitation: Number(current.precipitation ?? 0),

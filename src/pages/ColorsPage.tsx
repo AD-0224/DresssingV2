@@ -205,7 +205,7 @@ export function ColorsPage(props: ColorsPageProps) {
               return (
                 <div
                   key={index}
-                  style={{ background: '#fff', border: '1px solid var(--border-subtle)', borderRadius: 12, overflow: 'hidden' }}
+                  style={{ background: 'var(--ds-bg-surface)', border: '1px solid var(--border-subtle)', borderRadius: 12, overflow: 'hidden' }}
                 >
                   <div style={{ height: 84, backgroundColor: color.hex }} />
                   <div style={{ padding: '10px 12px' }}>

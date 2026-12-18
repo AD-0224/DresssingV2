@@ -1,3 +1,7 @@
+export interface WeatherData{
+  isDay? : boolean;
+}
+
 export type GarmentCategory =
   | 'Hauts'
   | 'Bas'
@@ -100,6 +104,7 @@ export interface WeatherData {
   precipitation: number;
   weatherCode: number;
   description: string;
+  isDay?: boolean;
   dailyForecast: Array<{
     date: string;
     tempMax: number;

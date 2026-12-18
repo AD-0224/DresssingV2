@@ -6,7 +6,9 @@ import {
   CloudSun,
   Heart,
   Home,
+  Moon,
   Palette,
+  Sun,
   Shirt,
   Sparkles,
   User
@@ -37,6 +39,7 @@ import { FavoritesPage } from './pages/FavoritesPage';
 import { StatsShoppingPage } from './pages/StatsShoppingPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AIAgentDrawer } from './components/AIAgentDrawer';
+import { useTimeOfDay } from './hooks/useTimeOfDay';
 
 /**
  * Clé utilisée pour sauvegarder les données de l'utilisateur dans le navigateur (`localStorage`).
@@ -103,6 +106,7 @@ export function App() {
     description: 'Chargement météo…',
     dailyForecast: []
   });
+  const { isNight, toggleTheme } = useTimeOfDay(weather.isDay);
   const [holidays, setHolidays] = useState<HolidayItem[]>([]);
   const [storeProducts, setStoreProducts] = useState<StoreProduct[]>([]);
 
@@ -365,7 +369,6 @@ export function App() {
     setProfile(updatedProfile);
     showToast('Profil sauvegardé');
   }
-
   // --- 5. RENDU VISUEL (JSX) ---
   return (
     <div className="app-layout">
@@ -396,28 +399,54 @@ export function App() {
             );
           })}
         </nav>
+      </aside>
 
-        {/* Pied de barre latérale : accès rapide au profil et bouton Agent IA */}
+      {/* Contenu principal : affiche uniquement la page correspondant à `page` */}
+      <main className="main-content">
+        {/* Barre rapide en haut à droite : mode jour/nuit + avatar utilisateur */}
         <div
-          className="sidebar-footer"
-          style={{ marginTop: 'auto', paddingTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}
+          style={{
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            gap: 10,
+            marginBottom: 16
+          }}
         >
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={isNight ? 'Passer en mode jour' : 'Passer en mode nuit'}
+            aria-label={isNight ? 'Passer en mode jour' : 'Passer en mode nuit'}
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: '50%',
+              border: '1px solid var(--ds-border-subtle)',
+              background: 'var(--ds-bg-surface)',
+              color: 'var(--ds-text-primary)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer'
+            }}
+          >
+            {isNight ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+
           <button
             type="button"
             onClick={function () {
               setPage('profil');
             }}
+            title={`Profil : ${profile.name}`}
+            aria-label={`Ouvrir le profil de ${profile.name}`}
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10,
-              padding: '8px 10px',
-              borderRadius: 'var(--ds-radius-md)',
-              border: '1px solid var(--ds-border-subtle)',
-              background: 'var(--ds-bg-canvas)',
+              background: 'transparent',
+              border: 'none',
+              padding: 0,
               cursor: 'pointer',
-              textAlign: 'left',
-              width: '100%'
+              borderRadius: '50%'
             }}
           >
             <div className="ds-avatar">
@@ -428,33 +457,9 @@ export function App() {
               )}
               <span className="ds-avatar-status" title="Profil actif" />
             </div>
-            <div style={{ minWidth: 0 }}>
-              <div
-                style={{
-                  fontWeight: 600,
-                  fontSize: 13.5,
-                  color: 'var(--ds-text-primary)',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis'
-                }}
-              >
-                {profile.name}
-              </div>
-              <div className="caption">
-                {profile.stylePreference} • {profile.city}
-              </div>
-            </div>
-          </button>
-
-          <button className="btn btn-primary" style={{ width: '100%' }} onClick={handleOpenAI}>
-            <Bot size={16} /> Styliste IA
           </button>
         </div>
-      </aside>
 
-      {/* Contenu principal : affiche uniquement la page correspondant à `page` */}
-      <main className="main-content">
         {page === 'accueil' && (
           <HomePage
             profile={profile}
@@ -559,8 +564,9 @@ export function App() {
             bottom: 24,
             left: '50%',
             transform: 'translateX(-50%)',
-            background: 'var(--text-primary)',
-            color: '#fff',
+            background: 'var(--ds-bg-elevated)',
+            color: 'var(--ds-text-primary)',
+            border: '1px solid var(--ds-border-subtle)',
             padding: '10px 20px',
             borderRadius: 999,
             fontSize: 13.5,
@@ -575,5 +581,4 @@ export function App() {
     </div>
   );
 }
-
 export default App;

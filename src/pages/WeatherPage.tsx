@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { CloudRain, MapPin, Search, Sun } from 'lucide-react';
+import { CloudRain, MapPin, Sun } from 'lucide-react';
 import { Garment, WeatherData } from '../types/dressing';
 import { isRainyWeatherCode, searchCityCoordinates, searchCitySuggestions } from '../services/weatherApi';
 import { fetchCityPhoto } from '../services/wikimediaApi';
@@ -105,7 +105,7 @@ export function WeatherPage(props: WeatherPageProps) {
   const topRecommendedGarments = recommendedGarments.slice(0, 6);
 
   const weatherCardBackground = cityPhotoUrl
-    ? `linear-gradient(135deg, rgba(250, 247, 242, 0.88) 0%, rgba(239, 227, 206, 0.82) 100%), url(${cityPhotoUrl})`
+    ? `linear-gradient(135deg, var(--ds-overlay-surface) 0%, var(--ds-overlay-elevated) 100%), url(${cityPhotoUrl})`
     : 'linear-gradient(135deg, var(--ds-bg-surface) 0%, var(--ds-bg-elevated) 100%)';
 
   // --- 4. GESTIONNAIRES D'ÉVÉNEMENTS ---
@@ -164,7 +164,7 @@ export function WeatherPage(props: WeatherPageProps) {
                   left: 0,
                   right: 0,
                   marginTop: 4,
-                  background: '#FFFFFF',
+                  background: 'var(--ds-bg-surface)',
                   border: '1px solid var(--ds-border-subtle)',
                   borderRadius: 10,
                   boxShadow: 'var(--ds-shadow-sm)',
@@ -204,7 +204,7 @@ export function WeatherPage(props: WeatherPageProps) {
           </div>
 
           <button className="btn btn-primary" type="submit" disabled={searching}>
-            <Search size={15} /> {searching ? '…' : 'Actualiser'}
+            {searching ? '…' : 'Actualiser'}
           </button>
         </form>
       </header>
@@ -226,7 +226,7 @@ export function WeatherPage(props: WeatherPageProps) {
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
           <div>
-            <span className="badge" style={{ marginBottom: 8, background: 'rgba(255,255,255,0.85)' }}>
+            <span className="badge" style={{ marginBottom: 8, background: 'var(--ds-overlay-surface)' }}>
               <MapPin size={12} /> {weather.city}
             </span>
             <h2 className="h2">{weather.description}</h2>
@@ -251,7 +251,7 @@ export function WeatherPage(props: WeatherPageProps) {
         </div>
 
         {/* Prévisions des prochains jours */}
-        <div style={{ borderTop: '1px solid rgba(59, 50, 44, 0.14)', paddingTop: 18 }}>
+        <div style={{ borderTop: '1px solid var(--ds-border-subtle)', paddingTop: 18 }}>
           <h3 className="h3" style={{ marginBottom: 12 }}>
             Prévisions des prochains jours
           </h3>
@@ -268,7 +268,7 @@ export function WeatherPage(props: WeatherPageProps) {
                 <div
                   key={day.date}
                   style={{
-                    background: 'rgba(250, 247, 242, 0.88)',
+                    background: 'var(--ds-overlay-surface)',
                     backdropFilter: 'blur(4px)',
                     border: '1px solid var(--border-subtle)',
                     borderRadius: 12,

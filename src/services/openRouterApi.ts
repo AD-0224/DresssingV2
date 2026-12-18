@@ -162,5 +162,5 @@ function generateLocalFallbackResponse(userText: string, systemPrompt: string): 
   }
   const tempMatch = systemPrompt.match(/Température : (-?\d+)°C/);
   const temp = tempMatch ? Number(tempMatch[1]) : 10;
-  return `✨ **Recommandation de votre Styliste IA**\n\nAvec **${temp}°C** aujourd'hui, je vous conseille :\n1. **Look Travail** : Pull col roulé laine avoine + Pantalon tailleur moka + Trench-coat ceinturé.\n2. **Look Confort** : Chemise en lin ivoire sous le pull avoine + Baskets cuir blanc.\n\n*(Règles appliquées : daim exclu si pluie, couche chaude activée sous 12°C. Ajoutez votre clé OpenRouter dans Profil pour discuter librement avec \`${OPENROUTER_MODEL}\`.)*`;
+  return `✨ **Recommandation de votre Styliste IA**\n\nAvec **${temp}°C** aujourd'hui, je vous conseille :\n1. **Look Travail** : Pull col roulé laine avoine + Pantalon tailleur moka + Trench-coat ceinturé.\n2. **Look Confort** : Chemise en lin ivoire sous le pull avoine + Baskets cuir blanc.\n\n*(Règles appliquées : daim exclu si pluie, couche chaude activée sous 12°C.)*`;
 }

@@ -304,7 +304,7 @@ export function CalendarTravelPage(props: CalendarTravelPageProps) {
                         display: 'flex',
                         justifyContent: 'space-between',
                         fontSize: 13.5,
-                        background: '#fff',
+                        background: 'var(--ds-bg-surface)',
                         padding: '6px 10px',
                         borderRadius: 8
                       }}

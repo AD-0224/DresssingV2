@@ -22,6 +22,8 @@
   --ds-on-action-primary: #FFFFFF;
   --ds-accent-secondary: #C8B39A;   /* Sandy Beige */
   --ds-accent-warm: #B87256;        /* Terracotta Douce accessible */
+  --ds-overlay-surface: rgba(250, 247, 242, 0.88);
+  --ds-overlay-elevated: rgba(239, 227, 206, 0.82);
 
   --ds-status-success: #4D6B48;     /* Sauge profonde */
   --ds-status-warning: #A6652E;     /* Ambre chaud */
@@ -73,6 +75,29 @@
   --shadow-soft: var(--ds-shadow-sm);
   --shadow-modal: var(--ds-shadow-md);
   --transition-smooth: all var(--ds-duration-fast) var(--ds-ease-standard);
+}
+:root.dark{
+  /* a definir asap */
+   --ds-bg-canvas: #1E1916;
+  --ds-bg-surface: #28221E;
+  --ds-bg-elevated: #342C27;
+  --ds-border-subtle: #473D36;
+  --ds-border-strong: #E0D1B8;
+
+  --ds-text-primary: #FAF7F2;
+  --ds-text-secondary: #D4C7B8;
+  --ds-text-muted: #A99B8D;
+
+  --ds-action-primary: #B09782;
+  --ds-action-primary-hover: #C8B39A;
+  --ds-on-action-primary: #1E1916;
+  --ds-accent-secondary: #826D5C;
+  --ds-accent-warm: #D48E72;
+  --ds-overlay-surface: rgba(30, 25, 22, 0.86);
+  --ds-overlay-elevated: rgba(40, 34, 30, 0.82);
+  --ds-status-success: #86B37E;
+  --ds-status-warning: #E09B5A;
+  --ds-status-danger: #E07A7A;
 }
 
 * {
@@ -378,6 +403,10 @@ h3, .h3 {
 .badge-warm {
   background-color: color-mix(in srgb, var(--ds-accent-warm) 16%, transparent);
   color: #8A4A32;
+}
+
+:root.dark .badge-warm {
+  color: #F0B49B;
 }
 
 .badge-sage {

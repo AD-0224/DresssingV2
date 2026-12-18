@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Sparkles, ShoppingBag, Heart, ArrowRight, Calendar, MapPin } from 'lucide-react';
+import { ShoppingBag, Heart, ArrowRight, Calendar, MapPin } from 'lucide-react';
 import {
   AppPage,
   CalendarEvent,
@@ -82,8 +82,7 @@ export function HomePage(props: HomePageProps) {
     holidays,
     recommendations,
     onNavigate,
-    onSaveSuggestedOutfit,
-    onOpenAI
+    onSaveSuggestedOutfit
   } = props;
 
   // --- 1. ÉTATS LOCAUX (useState) ---
@@ -194,7 +193,7 @@ export function HomePage(props: HomePageProps) {
 
   // Fond dégradé + photo de la ville pour le bandeau météo (si une photo a été trouvée).
   const bannerBackgroundImage = cityPhotoUrl
-    ? `linear-gradient(135deg, rgba(250, 247, 242, 0.90) 0%, rgba(239, 227, 206, 0.84) 100%), url(${cityPhotoUrl})`
+    ? `linear-gradient(135deg, var(--ds-overlay-surface) 0%, var(--ds-overlay-elevated) 100%), url(${cityPhotoUrl})`
     : undefined;
 
   // --- 4. GESTIONNAIRES D'ÉVÉNEMENTS (fonctions classiques appelées au clic) ---
@@ -251,15 +250,6 @@ export function HomePage(props: HomePageProps) {
           </p>
           <h1 className="h1">Bonjour {firstName}, prête pour la journée ?</h1>
         </div>
-
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <button className="btn btn-secondary" onClick={handleOpenVirtualTryOn}>
-            Essayage virtuel IA
-          </button>
-          <button className="btn btn-primary" onClick={onOpenAI}>
-            <Sparkles size={16} /> Demander à l’Agent IA
-          </button>
-        </div>
       </header>
 
       {/* Section 1 : Bandeau Lieu & Calendrier + Carte de la tenue suggérée */}
@@ -296,7 +286,7 @@ export function HomePage(props: HomePageProps) {
               )}
 
               {nextHoliday && (
-                <span className="badge" style={{ background: 'rgba(255,255,255,0.85)' }}>
+                <span className="badge" style={{ background: 'var(--ds-overlay-surface)' }}>
                   Prochain jour férié : {nextHoliday.localName} (
                   {new Date(nextHoliday.date).toLocaleDateString('fr-FR')})
                 </span>
@@ -362,7 +352,7 @@ export function HomePage(props: HomePageProps) {
                 <div
                   key={garment.id}
                   style={{
-                    background: '#FFFFFF',
+                    background: 'var(--ds-bg-surface)',
                     border: '1px solid var(--ds-border-subtle)',
                     borderRadius: 12,
                     padding: 10,
@@ -371,7 +361,7 @@ export function HomePage(props: HomePageProps) {
                     gap: 8
                   }}
                 >
-                  <div style={{ aspectRatio: '3 / 4', borderRadius: 8, overflow: 'hidden', background: '#FAF7F2' }}>
+                  <div style={{ aspectRatio: '3 / 4', borderRadius: 8, overflow: 'hidden', background: 'var(--ds-bg-canvas)' }}>
                     <img
                       src={garment.imageUrl}
                       alt={garment.name}
@@ -478,7 +468,7 @@ export function HomePage(props: HomePageProps) {
               <div>
                 <span
                   className="badge"
-                  style={{ background: 'var(--accent-secondary)', color: '#fff', marginBottom: 10 }}
+                  style={{ background: 'var(--accent-secondary)', color: 'var(--ds-text-primary)', marginBottom: 10 }}
                 >
                   <ShoppingBag size={12} /> Idée Shopping • Sans doublon
                 </span>
