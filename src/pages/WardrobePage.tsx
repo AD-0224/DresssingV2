@@ -1,15 +1,4 @@
-import { MouseEvent, useRef, useState, WheelEvent } from 'react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  LayoutGrid,
-  Pencil,
-  Search,
-  SlidersHorizontal,
-  Sparkles,
-  Tag,
-  Trash2
-} from 'lucide-react';
+import { useState } from 'react';
 import { ColorHarmonyItem, Garment, GarmentCategory, GenderFilter } from '../types/dressing';
 import { useDressing } from '../context/DressingContext';
 import { getUnusedGarmentsForResale } from '../domain/stylist/getUnusedGarmentsForResale';
@@ -17,7 +6,8 @@ import { generateDailyOutfitSuggestion } from '../domain/stylist/generateDailyOu
 import { isRainyWeatherCode } from '../services/weather/isRainyWeatherCode';
 import { hexDistance } from '../services/colors/hexDistance';
 import { filterWardrobeByGender } from '../utils/wardrobe/filterWardrobeByGender';
-import { SegmentedControl, SegmentedOption } from '../components/ui/SegmentedControl';
+import { AtelierIcon } from '../components/ui/AtelierIcon';
+import { UiGlyph } from '../components/ui/UiGlyph';
 import { EmptyState } from '../components/ui/EmptyState';
 import { MinimalStudioBar } from '../components/wardrobe/MinimalStudioBar';
 import { ColorHarmonyBar } from '../components/colors/ColorHarmonyBar';
@@ -41,29 +31,6 @@ const FILTERS: FilterOption[] = [
   'À vendre'
 ];
 
-const VIEW_OPTIONS: SegmentedOption<'carousel' | 'grid'>[] = [
-  {
-    value: 'carousel',
-    title: 'Faire défiler',
-    label: (
-      <>
-        <SlidersHorizontal size={13} className="icon-inline" />
-        Défiler
-      </>
-    )
-  },
-  {
-    value: 'grid',
-    title: 'Vue grille',
-    label: (
-      <>
-        <LayoutGrid size={13} className="icon-inline" />
-        Grille
-      </>
-    )
-  }
-];
-
 export function WardrobePage() {
   const {
     wardrobe,
@@ -85,7 +52,6 @@ export function WardrobePage() {
   } = useDressing();
 
   const [genderTab, setGenderTab] = useState<GenderFilter>('Femme');
-  const [viewMode, setViewMode] = useState<'carousel' | 'grid'>('grid');
   const [activeFilter, setActiveFilter] = useState<FilterOption>('Tout');
   const [search, setSearch] = useState('');
   const [colorsOpen, setColorsOpen] = useState(false);
@@ -94,9 +60,6 @@ export function WardrobePage() {
   const [colorimetryOpen, setColorimetryOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Garment | null>(null);
-
-  const carouselRef = useRef<HTMLDivElement | null>(null);
-  const dragState = useRef({ isDown: false, startX: 0, scrollLeft: 0 });
 
   const isRaining = isRainyWeatherCode(weather.weatherCode, weather.precipitation);
   const isCold = weather.temperature < 12;
@@ -163,41 +126,6 @@ export function WardrobePage() {
     applyOutfitSelection(ids, true, 'daily');
   }
 
-  function scrollCarousel(direction: 'left' | 'right') {
-    if (!carouselRef.current) return;
-    carouselRef.current.scrollBy({ left: direction === 'left' ? -540 : 540, behavior: 'smooth' });
-  }
-
-  function handleWheelScroll(event: WheelEvent<HTMLDivElement>) {
-    if (viewMode !== 'carousel' || !carouselRef.current) return;
-    const el = carouselRef.current;
-    if (el.scrollWidth <= el.clientWidth) return;
-    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-      event.preventDefault();
-      el.scrollLeft = el.scrollLeft + event.deltaY;
-    }
-  }
-
-  function handleMouseDown(event: MouseEvent<HTMLDivElement>) {
-    if (viewMode !== 'carousel' || !carouselRef.current) return;
-    dragState.current = {
-      isDown: true,
-      startX: event.pageX - carouselRef.current.offsetLeft,
-      scrollLeft: carouselRef.current.scrollLeft
-    };
-  }
-
-  function handleMouseMove(event: MouseEvent<HTMLDivElement>) {
-    if (!dragState.current.isDown || !carouselRef.current) return;
-    event.preventDefault();
-    const x = event.pageX - carouselRef.current.offsetLeft;
-    carouselRef.current.scrollLeft = dragState.current.scrollLeft - (x - dragState.current.startX) * 1.3;
-  }
-
-  function stopDragging() {
-    dragState.current.isDown = false;
-  }
-
   function handleSaveGarment(saved: Garment) {
     if (editing) {
       updateGarment(saved);
@@ -257,90 +185,48 @@ export function WardrobePage() {
 
       <div className={`studio-workspace ${fittingRoomOpen ? 'studio-workspace--with-cabine' : ''}`}>
         <div className="studio-wardrobe-col stack-md">
-          <div className="row-between">
-            <div className="tabs">
+          <div className="studio-filter-strip">
+            <div className="studio-category-tabs" role="tablist" aria-label="Filtres de catégories">
               {FILTERS.map(function (filter) {
                 return (
                   <button
                     key={filter}
                     type="button"
+                    role="tab"
+                    aria-selected={activeFilter === filter}
                     className={`tab-pill ${activeFilter === filter ? 'active' : ''}`}
                     onClick={function () {
                       setActiveFilter(filter);
                     }}
                   >
-                    {filter === 'Favoris' ? '♥ Favoris' : filter}
+                    <span>{filter}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="row-wrap">
+            <div className="studio-filter-tools">
               <div className="search-input-wrap">
-                <Search size={16} className="search-input-icon" />
+                <UiGlyph name="search" size={14} className="search-input-icon" />
                 <input
+                  id="wardrobe-search"
+                  name="wardrobe-search"
                   className="input-field search-input-field"
-                  placeholder={`Rechercher (${filteredGarments.length} pièces)…`}
+                  aria-label="Rechercher dans le dressing"
+                  placeholder={`Rechercher (${filteredGarments.length})…`}
                   value={search}
                   onChange={function (e) {
                     setSearch(e.target.value);
                   }}
                 />
               </div>
-
-              <SegmentedControl
-                options={VIEW_OPTIONS}
-                value={viewMode}
-                onChange={setViewMode}
-                ariaLabel="Mode d'affichage"
-              />
             </div>
           </div>
-
-          {viewMode === 'carousel' && filteredGarments.length > 0 && (
-            <div className="row-between">
-              <span className="caption">
-                {filteredGarments.length} pièce(s) • Faites défiler horizontalement
-              </span>
-              <div className="row-inline">
-                <button
-                  type="button"
-                  className="ds-icon-button"
-                  onClick={function () {
-                    scrollCarousel('left');
-                  }}
-                  aria-label="Défiler à gauche"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-                <button
-                  type="button"
-                  className="ds-icon-button"
-                  onClick={function () {
-                    scrollCarousel('right');
-                  }}
-                  aria-label="Défiler à droite"
-                >
-                  <ChevronRight size={18} />
-                </button>
-              </div>
-            </div>
-          )}
 
           {filteredGarments.length === 0 ? (
             <EmptyState message="Aucune pièce ne correspond à ces filtres dans ce dressing." />
           ) : (
-            <div
-              ref={carouselRef}
-              className={
-                viewMode === 'carousel' ? 'wardrobe-carousel wardrobe-carousel--grab' : 'wardrobe-grid'
-              }
-              onWheel={handleWheelScroll}
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={stopDragging}
-              onMouseLeave={stopDragging}
-            >
+            <div className="wardrobe-grid">
               {filteredGarments.map(function (garment) {
                 const isUnused = unusedIds.includes(garment.id);
                 const isSelected = selectedGarmentIds.includes(garment.id);
@@ -362,7 +248,7 @@ export function WardrobePage() {
                         )}
                         {isUnused && (
                           <span className="badge badge-warm">
-                            <Tag size={11} /> ~{resalePrice}€
+                            <AtelierIcon name="etiquette" size={13} /> ~{resalePrice}€
                           </span>
                         )}
                       </>
@@ -376,7 +262,7 @@ export function WardrobePage() {
                             toggleGarmentInOutfit(garment, true);
                           }}
                         >
-                          <Sparkles size={13} /> {isSelected ? 'Retirer' : 'Essayer'}
+                          {isSelected ? 'Retirer' : 'Essayer'}
                         </button>
                         <button
                           type="button"
@@ -397,7 +283,7 @@ export function WardrobePage() {
                           }}
                           aria-label="Modifier"
                         >
-                          <Pencil size={14} />
+                          <UiGlyph name="edit" size={13} />
                         </button>
                         <button
                           type="button"
@@ -407,7 +293,7 @@ export function WardrobePage() {
                           }}
                           aria-label="Supprimer"
                         >
-                          <Trash2 size={14} />
+                          <UiGlyph name="trash" size={13} />
                         </button>
                       </>
                     }

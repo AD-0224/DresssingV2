@@ -1,6 +1,6 @@
 import { FormEvent } from 'react';
-import { Send } from 'lucide-react';
 import { ChatMessage } from '../../types/dressing';
+import { UiGlyph } from '../ui/UiGlyph';
 
 const QUICK_PROMPTS: string[] = [
   '3 idées de tenues pour aujourd’hui',
@@ -41,7 +41,7 @@ export function AIChatPanel(props: AIChatPanelProps) {
           );
         })}
 
-        {loading && <div className="caption">L’agent consulte vos skills et votre dressing…</div>}
+        {loading && <div className="caption">Votre styliste prépare ses conseils…</div>}
       </div>
 
       <div className="ai-quick-prompts">
@@ -70,8 +70,13 @@ export function AIChatPanel(props: AIChatPanelProps) {
             onInputChange(event.target.value);
           }}
         />
-        <button className="btn btn-primary" type="submit" disabled={loading || !input.trim()}>
-          <Send size={16} />
+        <button
+          className="btn btn-primary"
+          type="submit"
+          disabled={loading || !input.trim()}
+          aria-label="Envoyer le message"
+        >
+          <UiGlyph name="send" size={15} />
         </button>
       </form>
     </>

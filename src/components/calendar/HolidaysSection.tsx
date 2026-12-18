@@ -12,7 +12,7 @@ export function HolidaysSection(props: HolidaysSectionProps) {
     <section className="card stack-md">
       <div className="row-between">
         <div>
-          <h2 className="h2">Jours fériés &amp; Ponts 2026 (API Nager.Date)</h2>
+          <h2 className="h2">Jours fériés &amp; Ponts 2026</h2>
           <p className="caption">
             Anticipe les week-ends prolongés et soirées festives pour préparer vos tenues.
           </p>

@@ -1,6 +1,7 @@
-import { CloudRain, Palette, Plus, Sparkles, Sun, ThermometerSnowflake } from 'lucide-react';
 import { GenderFilter } from '../../types/dressing';
+import { AtelierIcon } from '../ui/AtelierIcon';
 import { SegmentedControl, SegmentedOption } from '../ui/SegmentedControl';
+import { UiGlyph } from '../ui/UiGlyph';
 
 interface MinimalStudioBarProps {
   genderTab: GenderFilter;
@@ -59,9 +60,9 @@ export function MinimalStudioBar(props: MinimalStudioBarProps) {
             title="Filtrer les pièces adaptées à la météo actuelle"
           >
             {isRaining ? (
-              <CloudRain size={13} className="icon-inline" />
+              <AtelierIcon name="pluie" size={15} className="icon-inline" />
             ) : (
-              <ThermometerSnowflake size={13} className="icon-inline" />
+              <AtelierIcon name="neige" size={15} className="icon-inline" />
             )}
             {isRaining ? 'Pluie : daim exclu' : 'Froid < 12°C'}
           </button>
@@ -70,7 +71,7 @@ export function MinimalStudioBar(props: MinimalStudioBarProps) {
 
       <div className="row-wrap studio-bar-actions">
         <button type="button" className="btn btn-secondary btn-sm" onClick={onOpenDailyOutfit}>
-          <Sun size={14} /> Tenue du jour
+          <AtelierIcon name="soleil" size={16} /> Tenue du jour
         </button>
 
         <button
@@ -79,7 +80,7 @@ export function MinimalStudioBar(props: MinimalStudioBarProps) {
           onClick={onToggleColors}
           aria-expanded={colorsOpen}
         >
-          <Palette size={14} /> Couleurs
+          <AtelierIcon name="couleurs" size={16} /> Couleurs
         </button>
 
         <button
@@ -88,11 +89,11 @@ export function MinimalStudioBar(props: MinimalStudioBarProps) {
           onClick={onToggleFittingRoom}
           aria-expanded={fittingRoomOpen}
         >
-          <Sparkles size={14} /> Cabine{selectedCount > 0 ? ` (${selectedCount})` : ''}
+          <AtelierIcon name="cabine" size={16} /> Cabine{selectedCount > 0 ? ` (${selectedCount})` : ''}
         </button>
 
         <button type="button" className="btn btn-primary btn-sm" onClick={onAddGarment}>
-          <Plus size={14} /> Ajouter
+          <UiGlyph name="plus" size={13} /> Ajouter
         </button>
       </div>
     </section>

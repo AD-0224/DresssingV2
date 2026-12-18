@@ -14,25 +14,6 @@ export interface PhotoValidationResult {
   faceValid: boolean;
   wristValid: boolean;
   error?: string;
-  authError?: boolean;
-}
-
-function extractAxiosErrorDetail(err: unknown): { message: string; isAuth: boolean } {
-  if (axios.isAxiosError(err)) {
-    const status = err.response?.status;
-    const apiMsg =
-      err.response?.data?.error?.message ||
-      err.response?.data?.message ||
-      err.message ||
-      'Erreur réseau';
-    const isAuth = status === 401 || status === 403;
-    const prefix = status ? `OpenRouter (HTTP ${status})` : 'Erreur réseau OpenRouter';
-    return { message: `${prefix} : ${apiMsg}`, isAuth };
-  }
-  return {
-    message: err instanceof Error ? err.message : 'Erreur inconnue lors de la validation photo.',
-    isAuth: false
-  };
 }
 
 export async function validateColorimetryPhotos(
@@ -46,8 +27,7 @@ export async function validateColorimetryPhotos(
       fullBodyValid: false,
       faceValid: false,
       wristValid: false,
-      authError: true,
-      error: 'Aucune clé API OpenRouter détectée (.env ou Profil).'
+      error: 'Le service d’analyse est momentanément indisponible. Réessayez dans quelques instants.'
     };
   }
 
@@ -133,15 +113,13 @@ export async function validateColorimetryPhotos(
       faceValid,
       wristValid
     };
-  } catch (err) {
-    const detail = extractAxiosErrorDetail(err);
+  } catch {
     result = {
       isValid: false,
       fullBodyValid: false,
       faceValid: false,
       wristValid: false,
-      error: detail.message,
-      authError: detail.isAuth
+      error: 'Le service d’analyse est momentanément indisponible. Réessayez dans quelques instants.'
     };
   } finally {
     // Fin de validation des 3 photos

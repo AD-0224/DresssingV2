@@ -1,4 +1,5 @@
 import { buildBrandSearchLinks } from '../../services/shopping/buildBrandSearchLinks';
+import { UiGlyph } from './UiGlyph';
 
 interface BrandLinksRowProps {
   productTitle: string;
@@ -18,7 +19,8 @@ export function BrandLinksRow(props: BrandLinksRowProps) {
             rel="noopener noreferrer"
             className="tab-pill brand-pill-link"
           >
-            {brand.name} ↗
+            {brand.name}
+            <UiGlyph name="arrow-external" size={11} />
           </a>
         );
       })}

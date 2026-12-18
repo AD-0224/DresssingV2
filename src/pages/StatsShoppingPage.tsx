@@ -1,10 +1,11 @@
-import { ArrowLeft, BarChart3, ExternalLink, ShoppingBag, Tag } from 'lucide-react';
 import { GarmentCategory, Occasion } from '../types/dressing';
 import { useDressing } from '../context/DressingContext';
 import { getUnusedGarmentsForResale } from '../domain/stylist/getUnusedGarmentsForResale';
 import { PARTNER_BOUTIQUES } from '../services/shopping/buildBrandSearchLinks';
 import { PageHeader } from '../components/layout/PageHeader';
+import { AtelierIcon } from '../components/ui/AtelierIcon';
 import { ProgressStatRow } from '../components/ui/ProgressStatRow';
+import { UiGlyph } from '../components/ui/UiGlyph';
 import { ShoppingCard } from '../components/wardrobe/ShoppingCard';
 
 const OCCASIONS: Occasion[] = ['Travail', 'Week-end', 'Sport', 'Soirée', 'Voyage'];
@@ -54,7 +55,7 @@ export function StatsShoppingPage() {
               setPage('dressing');
             }}
           >
-            <ArrowLeft size={14} /> Retour au Dressing
+            <UiGlyph name="arrow-left" size={14} /> Retour au Dressing
           </button>
         }
       />
@@ -62,7 +63,7 @@ export function StatsShoppingPage() {
       <div className="two-col-grid section-block">
         <section className="card stack-md">
           <div className="row-inline">
-            <BarChart3 size={18} />
+            <AtelierIcon name="stats" size={20} />
             <h2 className="h2">Répartition par usage</h2>
           </div>
 
@@ -96,7 +97,7 @@ export function StatsShoppingPage() {
       <section className="card stack-md section-block">
         <div className="row-between">
           <div className="row-inline">
-            <Tag size={18} />
+            <AtelierIcon name="etiquette" size={20} />
             <h2 className="h2">Pièces peu utilisées à vendre ({unusedGarments.length})</h2>
           </div>
           <span className="badge badge-sage">Gain estimé : {totalResaleValue} €</span>
@@ -127,7 +128,7 @@ export function StatsShoppingPage() {
       <section>
         <div className="section-header">
           <div className="row-inline">
-            <ShoppingBag size={18} />
+            <AtelierIcon name="shopping" size={20} />
             <h2 className="h2">Shopping intelligent sans doublon</h2>
           </div>
 
@@ -142,7 +143,7 @@ export function StatsShoppingPage() {
                   rel="noopener noreferrer"
                   className="btn btn-secondary btn-sm"
                 >
-                  {boutique.name} <ExternalLink size={12} />
+                  {boutique.name} <UiGlyph name="arrow-external" size={12} />
                 </a>
               );
             })}

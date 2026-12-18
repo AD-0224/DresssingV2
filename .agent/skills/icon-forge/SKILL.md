@@ -20,20 +20,19 @@ Utiliser ce skill lorsqu'on souhaite remplacer ou compléter les icônes standar
   - **Strictement interdit :** effets 3D, verre dépoli/glossy, ombres portées floues, dégradés criards, textures bruitées, texte intégré, violet/néon.
 - **Lisibilité UI :** vue frontale orthographique, formes épaisses et aérées conçues pour rester immédiatement identifiables en `20px–32px`.
 
-### Palette officielle (Neutre Beige / Taupe / Terracotta — Zéro violet)
+### Palette officielle (**Atelier Papier Écru & Cuivre Bruni** — Zéro violet)
 
-- **Warm Taupe (accent principal) :** `#826D5C`
-- **Sandy Beige (surface secondaire) :** `#C8B39A`
-- **Vanilla Cream (aplat clair) :** `#EFE3CE`
-- **Terracotta Douce (touche accent unique) :** `#B87256`
-- **Moka Profond (traits & contraste mode Jour) :** `#3B322C`
-- **Ivory Whisper (contraste mode Nuit) :** `#FAF7F2`
+- **Cuivre Bruni (accent unique) :** `#C4681E` (clair : `#E58E45`)
+- **Encre Atelier (traits & contraste mode Jour) :** `#251E18` / `#4A3D34`
+- **Pierre Chaude (aplat secondaire universel) :** `#A8988A`
+- **Papier Écru (aplat clair) :** `#E9E2D7`
+- **Crème Chaude (contraste mode Nuit) :** `#F0E7DE`
 
 ### Variantes de thème (`--theme`)
 
-- `universal` *(par défaut)* — Aplats **Warm Taupe** (`#826D5C`) et **Sandy Beige** (`#C8B39A`), contour ou détail net **Moka Profond** (`#3B322C`) et micro-accent **Terracotta** (`#B87256`) : lisible à la fois sur fond Jour (`#FAF7F2`) et fond Nuit (`#1E1916`).
-- `light` — **Moka Profond** (`#3B322C`) + **Warm Taupe** (`#826D5C`) + aplat **Vanilla Cream** (`#EFE3CE`) + accent **Terracotta** (`#B87256`).
-- `dark` — **Ivory Whisper** (`#FAF7F2`) + **Sandy Beige** (`#C8B39A`) + aplat **Taupe Clair** (`#B09782`) + accent **Terracotta Claire** (`#D48E72`).
+- `universal` *(par défaut)* — Aplats **Cuivre Bruni** (`#C4681E`), **Pierre Chaude** (`#A8988A`) et **Papier Écru** (`#E9E2D7`), contours **Terre d'Ombre** (`#4A3D34`) : lisible à la fois sur fond **Atelier Papier Écru** (`#F8F4ED`) et **Darkroom Espresso** (`#201815`).
+- `light` — **Encre Atelier** (`#251E18`) + **Terre d'Ombre** (`#594D43`) + aplat **Papier Écru** (`#E9E2D7`) + accent **Cuivre Bruni** (`#C4681E`).
+- `dark` — **Crème Chaude** (`#F0E7DE`) + **Pierre Chaude** (`#A8988A`) + aplat **Espresso** (`#524034`) + accent **Cuivre Clair** (`#E58E45`).
 
 ### Conteneurs (`--variant`)
 

@@ -1,10 +1,11 @@
 import { ChangeEvent, FormEvent, useState } from 'react';
-import { ArrowLeft, Camera, Eye, EyeOff, KeyRound, RotateCcw, Save, Upload, User } from 'lucide-react';
 import { UserProfile } from '../types/dressing';
 import { useDressing } from '../context/DressingContext';
 import { searchCityCoordinates } from '../services/weather/searchCityCoordinates';
 import { readImageFileAsDataUrl } from '../utils/media/readImageFileAsDataUrl';
 import { PageHeader } from '../components/layout/PageHeader';
+import { AtelierIcon } from '../components/ui/AtelierIcon';
+import { UiGlyph } from '../components/ui/UiGlyph';
 import { CameraModal } from '../components/wardrobe/CameraModal';
 
 const STYLES: UserProfile['stylePreference'][] = ['Minimaliste', 'Chic', 'Streetwear', 'Classique'];
@@ -15,7 +16,6 @@ export function ProfilePage() {
   const [form, setForm] = useState<UserProfile>(profile);
   const [savedNotice, setSavedNotice] = useState(false);
   const [cameraOpen, setCameraOpen] = useState(false);
-  const [showApiKey, setShowApiKey] = useState(false);
 
   async function handlePhotoFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -53,7 +53,7 @@ export function ProfilePage() {
     <div>
       <PageHeader
         kicker="COMPTE & PRÉFÉRENCES"
-        title="Mon Profil & Configuration IA"
+        title="Mon Profil"
         actions={
           <button
             type="button"
@@ -62,7 +62,7 @@ export function ProfilePage() {
               setPage('dressing');
             }}
           >
-            <ArrowLeft size={14} /> Retour au Dressing
+            <UiGlyph name="arrow-left" size={14} /> Retour au Dressing
           </button>
         }
       />
@@ -70,7 +70,7 @@ export function ProfilePage() {
       <form onSubmit={handleSubmit} className="profile-form">
         <section className="card stack-md">
           <div className="row-inline">
-            <User size={18} />
+            <AtelierIcon name="profil" size={20} />
             <h2 className="h2">Informations &amp; Style</h2>
           </div>
 
@@ -196,7 +196,7 @@ export function ProfilePage() {
 
         <section className="card stack-sm">
           <div className="row-inline">
-            <Camera size={18} />
+            <AtelierIcon name="camera" size={20} />
             <h2 className="h2">Ma photo pour l’essayage virtuel</h2>
           </div>
           <p className="caption">
@@ -221,10 +221,10 @@ export function ProfilePage() {
                     setCameraOpen(true);
                   }}
                 >
-                  <Camera size={14} /> Prendre une photo
+                  <AtelierIcon name="camera" size={15} /> Prendre une photo
                 </button>
                 <label className="btn btn-secondary btn-sm">
-                  <Upload size={14} /> Importer une photo
+                  <UiGlyph name="upload" size={13} /> Importer une photo
                   <input type="file" accept="image/*" hidden onChange={handlePhotoFile} />
                 </label>
               </div>
@@ -254,48 +254,19 @@ export function ProfilePage() {
           </div>
         </section>
 
-        <section className="card stack-sm">
-          <div className="row-inline">
-            <KeyRound size={18} />
-            <h2 className="h2">Clé API OpenRouter (optionnelle)</h2>
-          </div>
-          <p className="caption">
-            Active l’essayage virtuel IA, la colorimétrie 3 photos et l’identification automatique de vêtements. Stockée uniquement localement dans votre navigateur.
-          </p>
-
-          <div className="row-inline">
-            <input
-              type={showApiKey ? 'text' : 'password'}
-              className="input-field btn-grow"
-              placeholder="sk-or-v1-… (laisser vide pour utiliser .env ou le mode local)"
-              value={form.openRouterApiKey}
-              autoComplete="off"
-              onChange={function (e) {
-                setForm({ ...form, openRouterApiKey: e.target.value });
-              }}
-            />
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={function () {
-                setShowApiKey(!showApiKey);
-              }}
-              aria-label={showApiKey ? 'Masquer la clé API' : 'Afficher la clé API'}
-            >
-              {showApiKey ? <EyeOff size={15} /> : <Eye size={15} />}
-            </button>
-          </div>
-        </section>
-
         <div className="row-between">
           <button type="button" className="btn btn-danger" onClick={resetAllData}>
-            <RotateCcw size={15} /> Réinitialiser les données de démo
+            <UiGlyph name="refresh" size={14} /> Réinitialiser mon dressing
           </button>
 
           <div className="row-inline">
-            {savedNotice && <span className="badge badge-sage">Profil enregistré ✓</span>}
+            {savedNotice && (
+              <span className="badge badge-sage">
+                <UiGlyph name="check" size={12} /> Profil enregistré
+              </span>
+            )}
             <button type="submit" className="btn btn-primary">
-              <Save size={16} /> Enregistrer le profil
+              Enregistrer le profil
             </button>
           </div>
         </div>

@@ -1,5 +1,4 @@
 import { ChangeEvent, useEffect, useState } from 'react';
-import { Heart, Shuffle, Sparkles, Trash2, X } from 'lucide-react';
 import { DayContextMode, Garment, GenderFilter, Occasion } from '../../types/dressing';
 import { useDressing } from '../../context/DressingContext';
 import { generateDailyOutfitSuggestion } from '../../domain/stylist/generateDailyOutfitSuggestion';
@@ -9,6 +8,8 @@ import { filterWardrobeByGender } from '../../utils/wardrobe/filterWardrobeByGen
 import { pickRandomGarment } from '../../utils/wardrobe/pickRandomGarment';
 import { convertImageUrlToDataUrl } from '../../utils/media/convertImageUrlToDataUrl';
 import { readImageFileAsDataUrl } from '../../utils/media/readImageFileAsDataUrl';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 import { CameraModal } from '../wardrobe/CameraModal';
 import { FittingRoomPanel, OutfitSlot } from './FittingRoomPanel';
 import { SavedOutfitsList } from './SavedOutfitsList';
@@ -201,7 +202,7 @@ export function FittingRoomDrawer(props: FittingRoomDrawerProps) {
           })
           .join(', ') || 'la tenue photographiée';
 
-      const prompt = `Habille la personne entière (de la tête aux pieds) sur la première image avec exactement ces vêtements : ${piecesList}. Conserve son visage, sa posture debout de la tête aux pieds et le fond studio beige #FAF7F2. Donne ensuite un court avis stylistique en français.`;
+      const prompt = `Habille la personne entière (de la tête aux pieds) sur la première image avec exactement ces vêtements : ${piecesList}. Conserve son visage, sa posture debout de la tête aux pieds et un fond studio papier écru neutre #f8f4ed. Donne ensuite un court avis stylistique en français sans emojis.`;
 
       const images: string[] = [];
       const avatarData = await convertImageUrlToDataUrl(fullBodyAvatar);
@@ -246,7 +247,7 @@ export function FittingRoomDrawer(props: FittingRoomDrawerProps) {
       <div className="card cabine-card stack-md">
         <div className="row-between">
           <div className="row-inline">
-            <Sparkles size={18} />
+            <AtelierIcon name="cabine" size={20} />
             <h2 className="h2">Cabine d’essayage</h2>
           </div>
 
@@ -256,8 +257,9 @@ export function FittingRoomDrawer(props: FittingRoomDrawerProps) {
               className="btn btn-ghost btn-sm"
               onClick={handleRandomize}
               title="Composer une tenue aléatoire"
+              aria-label="Composer une tenue aléatoire"
             >
-              <Shuffle size={14} />
+              <UiGlyph name="shuffle" size={14} />
             </button>
             {selectedGarmentIds.length > 0 && (
               <button
@@ -267,7 +269,7 @@ export function FittingRoomDrawer(props: FittingRoomDrawerProps) {
                 title="Vider la sélection"
                 aria-label="Vider la sélection"
               >
-                <Trash2 size={14} />
+                <UiGlyph name="trash" size={14} />
               </button>
             )}
             <button
@@ -276,7 +278,7 @@ export function FittingRoomDrawer(props: FittingRoomDrawerProps) {
               onClick={closeFittingRoom}
               aria-label="Fermer la cabine"
             >
-              <X size={18} />
+              <UiGlyph name="close" size={16} />
             </button>
           </div>
         </div>
@@ -286,7 +288,7 @@ export function FittingRoomDrawer(props: FittingRoomDrawerProps) {
             <div className="row-between">
               <span className="badge badge-warm">{dailySuggestion.contextLabel}</span>
               <button type="button" className="btn btn-ghost btn-sm" onClick={handleSaveDaily}>
-                <Heart size={13} /> Favori
+                <UiGlyph name="heart" size={14} /> Favori
               </button>
             </div>
             <div className="list-row-title">{dailySuggestion.title}</div>

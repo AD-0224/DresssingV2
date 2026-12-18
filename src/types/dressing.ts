@@ -143,7 +143,7 @@ export interface AISkill {
   id: string;
   name: string;
   description: string;
-  category: 'Météo' | 'Couleurs' | 'Shopping' | 'Voyage' | 'Essayage IA';
+  category: 'Météo' | 'Couleurs' | 'Shopping' | 'Voyage' | 'Essayage';
   enabled: boolean;
   directives: string[];
 }

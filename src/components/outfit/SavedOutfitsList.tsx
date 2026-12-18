@@ -1,6 +1,6 @@
 import { FormEvent, useState } from 'react';
-import { Heart, Trash2 } from 'lucide-react';
 import { Occasion, Outfit } from '../../types/dressing';
+import { UiGlyph } from '../ui/UiGlyph';
 
 const OCCASIONS: Occasion[] = ['Travail', 'Week-end', 'Sport', 'Soirée', 'Voyage'];
 
@@ -91,7 +91,7 @@ export function SavedOutfitsList(props: SavedOutfitsListProps) {
                 setOnlyFavorites(true);
               }}
             >
-              ♥ Favorites
+              Favorites
             </button>
           </div>
         </div>
@@ -117,17 +117,13 @@ export function SavedOutfitsList(props: SavedOutfitsListProps) {
                   <div className="row-inline">
                     <button
                       type="button"
-                      className="btn btn-ghost btn-sm"
+                      className={`btn btn-ghost btn-sm ${outfit.isFavorite ? 'is-favorite' : ''}`}
                       onClick={function () {
                         onToggleFavorite(outfit.id);
                       }}
                       aria-label={outfit.isFavorite ? 'Retirer des favorites' : 'Ajouter aux favorites'}
                     >
-                      <Heart
-                        size={14}
-                        fill={outfit.isFavorite ? 'var(--ds-accent-warm)' : 'none'}
-                        color={outfit.isFavorite ? 'var(--ds-accent-warm)' : 'currentColor'}
-                      />
+                      <UiGlyph name={outfit.isFavorite ? 'heart-filled' : 'heart'} size={14} />
                     </button>
                     <button
                       type="button"
@@ -146,7 +142,7 @@ export function SavedOutfitsList(props: SavedOutfitsListProps) {
                       }}
                       aria-label="Supprimer la tenue"
                     >
-                      <Trash2 size={14} />
+                      <UiGlyph name="trash" size={14} />
                     </button>
                   </div>
                 </div>

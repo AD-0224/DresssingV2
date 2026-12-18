@@ -55,6 +55,9 @@ export function CitySearchBar(props: CitySearchBarProps) {
     <form onSubmit={handleSubmit} className="city-search-form">
       <div className="city-search-box">
         <input
+          id="city-search-input"
+          name="city-search"
+          aria-label="Changer de ville"
           className="input-field"
           placeholder="Changer de ville (ex. Nice)"
           value={cityInput}

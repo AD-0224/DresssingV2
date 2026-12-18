@@ -142,23 +142,23 @@ function fileToDataUrl(filePath) {
 function buildStyleHeader(theme, variant) {
 	const palette =
 		theme === 'light'
-			? 'matte Moka Profond (#3B322C) primary shapes, Warm Taupe (#826D5C) secondary shapes, Vanilla Cream (#EFE3CE) subtle fill, and one restrained Terracotta (#B87256) couture accent'
+			? 'matte Atelier Ink (#251E18) primary shapes, Warm Umber (#594D43) secondary shapes, Warm Parchment (#E9E2D7) subtle fill, and one restrained Burnished Copper (#C4681E) couture accent'
 			: theme === 'dark'
-				? 'matte Ivory Whisper (#FAF7F2) primary shapes, Sandy Beige (#C8B39A) secondary shapes, Soft Taupe (#B09782) fill, and one restrained Warm Terracotta (#D48E72) couture accent'
-				: 'matte Warm Taupe (#826D5C) and Sandy Beige (#C8B39A) layered geometric shapes with crisp Moka Profond (#3B322C) structural contours and one minimal Terracotta (#B87256) fashion accent so it reads cleanly on both Ivory (#FAF7F2) light mode and Dark Moka (#1E1916) night mode'
+				? 'matte Warm Cream (#F0E7DE) primary shapes, Muted Taupe (#A8988A) secondary shapes, Espresso Clay (#524034) fill, and one restrained Copper Highlight (#E58E45) couture accent'
+				: 'matte Burnished Copper (#C4681E) focal accent paired with Warm Stone (#A8988A) and Parchment (#E9E2D7) layered geometric planes with crisp Atelier Umber (#4A3D34) structural contours so it reads with high contrast on both Atelier Papier Écru (#F8F4ED) light mode and Darkroom Espresso (#201815) dark mode'
 
 	const containerRule =
 		variant === 'tile'
 			? theme === 'dark'
-				? 'Place each icon centered inside a flat matte Dark Moka (#28221E) rounded squircle tile with a crisp 1.5px border (#473D36), keeping the exterior outside the tile 100% transparent.'
-				: 'Place each icon centered inside a flat matte Soft Linen (#F6F0E6) rounded squircle tile with a crisp 1.5px Oatmeal border (#E0D1B8), keeping the exterior outside the tile 100% transparent.'
+				? 'Place each icon centered inside a flat matte Darkroom Espresso (#261D18) sharp-editorial rounded square tile (6px radius) with a crisp 1.5px border (#524034), keeping the exterior outside the tile 100% transparent.'
+				: 'Place each icon centered inside a flat matte Atelier Écru (#F8F4ED) sharp-editorial rounded square tile (6px radius) with a crisp 1.5px border (#D4CABD), keeping the exterior outside the tile 100% transparent.'
 			: 'Render ONLY the isolated flat vector icon on a pure transparent background with zero card, zero frame, zero drop shadow, and zero text labels.'
 
 	return [
 		'Create a bespoke, modern flat-vector editorial fashion UI icon:',
-		'- Visual style: minimalist, unique luxury-editorial flat vector design inspired by contemporary fashion ateliers and tailoring sketches; crisp solid matte color planes, balanced geometric curves, subtle signature cut-out/overlap detail. Strictly NO 3D, NO glassmorphism, NO glossy reflections, NO gradients, NO drop shadows, NO noisy textures.',
-		`- Color palette (neutral fashion tones): ${palette}. Strictly NO purple, NO violet, NO neon colors.`,
-		'- Geometry: orthographic front-facing 2D silhouette engineered to remain ultra-legible at 20px-32px UI display scale; consistent stroke weight, clean negative space, zero tiny clutter.',
+		'- Visual style: minimalist, sharp-architectural luxury-editorial flat vector design inspired by contemporary Parisian fashion ateliers and tailoring drafting plates; crisp solid matte color planes, clean geometric curves, subtle signature cut-out/overlap detail. Strictly NO 3D, NO glassmorphism, NO glossy reflections, NO gradients, NO drop shadows, NO noisy textures.',
+		`- Color palette (Atelier Papier Écru & Burnished Copper): ${palette}. Strictly NO purple, NO violet, NO cold blue, NO neon colors.`,
+		'- Geometry: orthographic front-facing 2D silhouette engineered to remain ultra-legible at 20px-28px UI display scale; bold clean proportions, crisp negative space, zero tiny clutter.',
 		`- Container: ${containerRule}`
 	].join('\n')
 }
@@ -255,7 +255,7 @@ async function main() {
 		items = [{ name: args.name.trim(), subject: args.subject.trim() }]
 	}
 
-	const imageSize = args.size || (cols === 1 ? '0.5K' : cols * rows <= 4 ? '1K' : '2K')
+	const imageSize = args.size || (cols * rows <= 4 ? '1K' : '2K')
 	const refs = args.useRefs ? selectReferences() : []
 	const prompt =
 		cols === 1 && rows === 1

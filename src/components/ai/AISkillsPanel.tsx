@@ -1,5 +1,5 @@
-import { CheckCircle2 } from 'lucide-react';
 import { AISkill } from '../../types/dressing';
+import { UiGlyph } from '../ui/UiGlyph';
 
 interface AISkillsPanelProps {
   skills: AISkill[];
@@ -12,7 +12,7 @@ export function AISkillsPanel(props: AISkillsPanelProps) {
   return (
     <div className="ai-drawer-body">
       <p className="caption">
-        Les Skills sont les directives métier injectées dans le prompt système de l’Agent IA. Activez ou désactivez chaque skill selon vos besoins.
+        Personnalisez les critères pris en compte par votre styliste dans ses recommandations.
       </p>
 
       {skills.map(function (skill) {
@@ -33,7 +33,7 @@ export function AISkillsPanel(props: AISkillsPanelProps) {
               >
                 {skill.enabled ? (
                   <>
-                    <CheckCircle2 size={14} /> Actif
+                    <UiGlyph name="check" size={13} /> Actif
                   </>
                 ) : (
                   'Inactif'

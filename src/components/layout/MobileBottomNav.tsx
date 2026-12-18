@@ -1,5 +1,5 @@
-import { Calendar, Shirt, Sparkles } from 'lucide-react';
 import { useDressing } from '../../context/DressingContext';
+import { AtelierIcon } from '../ui/AtelierIcon';
 
 export function MobileBottomNav() {
   const {
@@ -25,7 +25,7 @@ export function MobileBottomNav() {
           setPage('dressing');
         }}
       >
-        <Shirt size={19} />
+        <AtelierIcon name="dressing" size={20} />
         <span>Dressing</span>
       </button>
 
@@ -41,7 +41,7 @@ export function MobileBottomNav() {
         }}
       >
         <span className="mobile-nav-icon-wrap">
-          <Sparkles size={19} />
+          <AtelierIcon name="cabine" size={20} />
           {selectedGarmentIds.length > 0 && (
             <span className="mobile-nav-badge">{selectedGarmentIds.length}</span>
           )}
@@ -57,7 +57,7 @@ export function MobileBottomNav() {
           setPage('calendrier');
         }}
       >
-        <Calendar size={19} />
+        <AtelierIcon name="agenda" size={20} />
         <span>Agenda</span>
       </button>
     </nav>

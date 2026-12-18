@@ -1,6 +1,7 @@
 import { ChangeEvent } from 'react';
-import { Camera, Sparkles, Upload, Wand2 } from 'lucide-react';
 import { Garment } from '../../types/dressing';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 
 export interface OutfitSlot {
   label: string;
@@ -69,7 +70,7 @@ export function FittingRoomPanel(props: FittingRoomPanelProps) {
             }}
             title="Prendre ma photo"
           >
-            <Camera size={14} /> Ma photo
+            <AtelierIcon name="camera" size={15} /> Ma photo
           </button>
           <button
             type="button"
@@ -79,10 +80,10 @@ export function FittingRoomPanel(props: FittingRoomPanelProps) {
             }}
             title="Photographier une tenue"
           >
-            <Camera size={14} /> Tenue
+            <AtelierIcon name="camera" size={15} /> Tenue
           </button>
           <label className="btn btn-secondary btn-sm">
-            <Upload size={14} /> Importer
+            <UiGlyph name="upload" size={13} /> Importer
             <input type="file" accept="image/*" hidden onChange={onUploadPhoto} />
           </label>
         </div>
@@ -92,12 +93,12 @@ export function FittingRoomPanel(props: FittingRoomPanelProps) {
         <div className="fitting-avatar-frame">
           <img src={tryOnImageUrl || avatarUrl} alt="Avatar complet de la tête aux pieds" />
           {tryOnImageUrl && (
-            <span className="badge badge-sage fitting-badge-overlay">Essayage IA appliqué</span>
+            <span className="badge badge-sage fitting-badge-overlay">Essayage appliqué</span>
           )}
         </div>
 
         <div className="fitting-slots-col">
-          <div className="caption">Sélection (haut → bas)</div>
+          <div className="caption">Sélection (de haut en bas)</div>
 
           {slots.map(function (slot) {
             return (
@@ -132,15 +133,13 @@ export function FittingRoomPanel(props: FittingRoomPanelProps) {
         onClick={onRunTryOn}
         disabled={tryOnLoading || !canRunTryOn}
       >
-        <Wand2 size={16} />
-        {tryOnLoading ? 'Habillage de l’avatar en cours…' : 'Habiller l’avatar (Essayage IA)'}
+        <AtelierIcon name="stylist" size={16} />
+        {tryOnLoading ? 'Préparation de votre essayage…' : 'Essayer sur l’avatar'}
       </button>
 
       {tryOnResult && (
         <div className="ai-bubble pre-wrap-note stack-xs">
-          <div className="row-inline list-row-title">
-            <Sparkles size={14} /> Avis styliste sur cette tenue
-          </div>
+          <div className="list-row-title">Avis styliste sur cette tenue</div>
           <div>{tryOnResult}</div>
         </div>
       )}

@@ -19,8 +19,7 @@ export async function runColorimetryPipeline(
   if (!resolveOpenRouterKey(apiKey)) {
     return {
       ok: false,
-      authError: true,
-      erreur: 'Aucune clé API OpenRouter détectée. Configurez VITE_OPENROUTER_API_KEY dans .env ou saisissez-la dans Profil.'
+      erreur: 'Le bilan colorimétrique est momentanément indisponible. Réessayez dans quelques instants.'
     };
   }
 
@@ -28,7 +27,6 @@ export async function runColorimetryPipeline(
   if (validation.error) {
     return {
       ok: false,
-      authError: validation.authError,
       erreur: validation.error
     };
   }
@@ -41,7 +39,7 @@ export async function runColorimetryPipeline(
 
     return {
       ok: false,
-      erreur: `Photo(s) non reconnue(s) par l'IA : ${failedLabels.join(', ')}. Veuillez importer des photos nettes correspondantes.`
+      erreur: `Certaines photos n'ont pas pu être reconnues (${failedLabels.join(', ')}). Essayez avec des photos bien éclairées et nettes.`
     };
   }
 
@@ -49,7 +47,7 @@ export async function runColorimetryPipeline(
   if (!colorimetrie || !colorimetrie.resultat_dressing?.couleurs_recommandees) {
     return {
       ok: false,
-      erreur: "Impossible d'analyser la colorimétrie pour ces photos (réponse IA invalide ou incomplète)."
+      erreur: "Impossible d'établir le bilan à partir de ces photos. Essayez avec une lumière plus naturelle."
     };
   }
 

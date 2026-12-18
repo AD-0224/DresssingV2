@@ -1,11 +1,11 @@
 import { ChangeEvent, MouseEvent, useState } from 'react';
-import { Camera, Sparkles, Upload, X } from 'lucide-react';
 import { ColorimetryResult } from '../../types/dressing';
 import { useDressing } from '../../context/DressingContext';
-import { resolveOpenRouterKey } from '../../services/ai/resolveOpenRouterKey';
 import { runColorimetryPipeline } from '../../services/ai/runColorimetryPipeline';
 import { readImageFileAsDataUrl } from '../../utils/media/readImageFileAsDataUrl';
 import { convertImageUrlToDataUrl } from '../../utils/media/convertImageUrlToDataUrl';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 import { CameraModal } from '../wardrobe/CameraModal';
 
 interface ColorimetryModalProps {
@@ -29,7 +29,7 @@ const PHOTO_SLOTS: PhotoSlotConfig[] = [
 
 export function ColorimetryModal(props: ColorimetryModalProps) {
   const { onClose } = props;
-  const { profile, setPage } = useDressing();
+  const { profile } = useDressing();
 
   const [photos, setPhotos] = useState<Record<PhotoSlotKey, string>>({
     fullBody: '',
@@ -39,11 +39,9 @@ export function ColorimetryModal(props: ColorimetryModalProps) {
   const [cameraSlot, setCameraSlot] = useState<PhotoSlotConfig | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [authError, setAuthError] = useState(false);
   const [result, setResult] = useState<ColorimetryResult | null>(null);
   const [generatedImages, setGeneratedImages] = useState<string[]>([]);
 
-  const hasApiKey = Boolean(resolveOpenRouterKey(profile.openRouterApiKey));
   const allPhotosReady = Boolean(photos.fullBody && photos.face && photos.wrist);
 
   async function handleFileSelect(slotKey: PhotoSlotKey, event: ChangeEvent<HTMLInputElement>) {
@@ -62,7 +60,6 @@ export function ColorimetryModal(props: ColorimetryModalProps) {
 
     setLoading(true);
     setError(null);
-    setAuthError(false);
     setResult(null);
     setGeneratedImages([]);
 
@@ -73,14 +70,13 @@ export function ColorimetryModal(props: ColorimetryModalProps) {
       );
 
       if (!output.ok || !output.colorimetrie) {
-        setAuthError(Boolean(output.authError));
-        setError(output.erreur || "Impossible d'exécuter le bilan colorimétrique.");
+        setError(output.erreur || 'Le bilan colorimétrique est momentanément indisponible. Réessayez dans un instant.');
       } else {
         setResult(output.colorimetrie);
         setGeneratedImages(output.images || []);
       }
     } catch {
-      setError("Erreur réseau lors de l'analyse colorimétrique.");
+      setError('Le bilan colorimétrique est momentanément indisponible. Réessayez dans un instant.');
     } finally {
       setLoading(false);
     }
@@ -97,13 +93,13 @@ export function ColorimetryModal(props: ColorimetryModalProps) {
       <div className="modal-content modal-wide" onClick={stopPropagation}>
         <div className="modal-header">
           <div>
-            <h2 className="h2">Bilan Colorimétrie IA (3 photos)</h2>
+            <h2 className="h2">Bilan Colorimétrie</h2>
             <p className="caption">
-              Validation photo → Saison &amp; palette 16 couleurs (60/30/10) → Visuels personnalisés.
+              Découvrez votre saison, votre palette de couleurs personnalisée et des inspirations sur mesure.
             </p>
           </div>
           <button type="button" className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Fermer">
-            <X size={18} />
+            <UiGlyph name="close" size={16} />
           </button>
         </div>
 
@@ -134,10 +130,10 @@ export function ColorimetryModal(props: ColorimetryModalProps) {
                         setCameraSlot(slot);
                       }}
                     >
-                      <Camera size={13} /> Caméra
+                      <AtelierIcon name="camera" size={15} /> Caméra
                     </button>
                     <label className="btn btn-secondary btn-sm">
-                      <Upload size={13} /> Importer
+                      <UiGlyph name="upload" size={13} /> Importer
                       <input
                         type="file"
                         accept="image/*"
@@ -154,36 +150,18 @@ export function ColorimetryModal(props: ColorimetryModalProps) {
           </div>
 
           {error && (
-            <div className="ds-alert ds-alert-danger row-between">
+            <div className="ds-alert ds-alert-danger">
               <span>{error}</span>
-              {(authError || !hasApiKey) && (
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  onClick={function () {
-                    onClose();
-                    setPage('profil');
-                  }}
-                >
-                  Configurer ma clé API →
-                </button>
-              )}
             </div>
           )}
 
-          <div className="row-between">
-            <span className="caption">
-              {hasApiKey
-                ? '✓ Clé API OpenRouter détectée et prête.'
-                : 'Aucune clé API détectée : ajoutez VITE_OPENROUTER_API_KEY dans .env ou dans Profil.'}
-            </span>
+          <div className="row-end">
             <button
               type="button"
               className="btn btn-primary"
               disabled={!allPhotosReady || loading}
               onClick={handleRunAnalysis}
             >
-              <Sparkles size={16} />
               {loading ? 'Analyse colorimétrique en cours…' : 'Lancer mon bilan colorimétrie'}
             </button>
           </div>
@@ -205,7 +183,7 @@ export function ColorimetryModal(props: ColorimetryModalProps) {
               <p>{fiche.vos_couleurs}</p>
 
               <div className="stack-xs">
-                <div className="list-row-title">Palette 16 couleurs (règle 60 / 30 / 10)</div>
+                <div className="list-row-title">Votre palette de 16 couleurs</div>
                 <div className="colorimetry-swatches-grid">
                   {fiche.couleurs_recommandees.map(function (c, idx) {
                     return (

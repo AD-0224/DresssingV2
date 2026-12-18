@@ -1,87 +1,76 @@
 /* ==========================================================================
-   W3C DESIGN TOKENS — DRESSING NUMÉRIQUE (Mode Jour & Mode Nuit)
-   Source synchronisée avec src/styles/design-system.css
+   W3C DESIGN TOKENS — DRESSING NUMÉRIQUE (Atelier Papier Écru & Darkroom)
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Surfaces & Fonds (Mode Jour — Ivory & Soft Linen) */
-  --ds-bg-canvas: #FAF7F2;          /* Ivory Whisper */
-  --ds-bg-surface: #F6F0E6;         /* Soft Linen */
-  --ds-bg-elevated: #EFE3CE;        /* Vanilla Cream */
-  --ds-border-subtle: #E0D1B8;      /* Oatmeal */
-  --ds-border-strong: #3B322C;      /* Moka Profond */
+  --ds-canvas-well: #e0d9ce;
+  --ds-app-bar: #e9e2d7;
+  --ds-toolbar: #eee8de;
+  --ds-panel: #f2ece3;
+  --ds-surface: #f8f4ed;
+  --ds-elevated: #e7e0d4;
+  --ds-hover: #ded6c8;
+  --ds-border-subtle: #d4cabd;
+  --ds-border-strong: #b2a493;
 
-  /* Textes (WCAG AA/AAA vérifiés) */
-  --ds-text-primary: #3B322C;       /* Contraste 11.4:1 sur Canvas */
-  --ds-text-secondary: #685C54;     /* Contraste 5.5:1 sur Canvas */
-  --ds-text-muted: #7A6E65;
+  --ds-text-primary: #251e18;
+  --ds-text-secondary: #594d43;
+  --ds-text-muted: #75685c;
 
-  /* Actions & Accents */
-  --ds-action-primary: #826D5C;     /* Warm Taupe AA (4.7:1 sur blanc) */
-  --ds-action-primary-hover: #6D5A4B;
-  --ds-on-action-primary: #FFFFFF;
-  --ds-accent-secondary: #C8B39A;   /* Sandy Beige */
-  --ds-accent-warm: #B87256;        /* Terracotta Douce */
-  --ds-overlay-surface: rgba(250, 247, 242, 0.88);
-  --ds-overlay-elevated: rgba(239, 227, 206, 0.82);
+  --ds-accent: #c4681e;
+  --ds-accent-ink: #9a4c11;
+  --ds-accent-soft: #fae6d2;
+  --ds-on-accent: #fffaf5;
 
-  /* Statuts */
-  --ds-status-success: #4D6B48;     /* Sauge profonde */
-  --ds-status-warning: #A6652E;     /* Ambre chaud */
-  --ds-status-danger: #9E3B3B;      /* Bordeaux doux */
-  --ds-status-info: #B87256;        /* Terracotta éditoriale */
+  --ds-status-success: #3e6442;
+  --ds-status-warning: #9a5414;
+  --ds-status-danger: #b42318;
 
-  /* Typographie */
-  --ds-font-heading: 'Cormorant Garamond', Georgia, serif;
-  --ds-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --ds-font-mono: 'JetBrains Mono', Consolas, monospace;
+  --ds-font-heading: 'DM Serif Display', Georgia, serif;
+  --ds-font-body: 'Raleway', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ds-font-mono: 'Source Code Pro', ui-monospace, Consolas, monospace;
 
-  /* Rayons & Ombres */
-  --ds-radius-sm: 10px;
-  --ds-radius-md: 12px;
-  --ds-radius-lg: 16px;
+  --ds-radius-xs: 3px;
+  --ds-radius-sm: 5px;
+  --ds-radius-md: 10px;
+  --ds-radius-lg: 14px;
   --ds-radius-pill: 9999px;
 
-  --ds-shadow-xs: 0 2px 6px rgba(59, 50, 44, 0.04);
-  --ds-shadow-sm: 0 8px 24px rgba(59, 50, 44, 0.06);
-  --ds-shadow-md: 0 20px 50px rgba(59, 50, 44, 0.14);
+  --ds-shadow-xs: 0 1px 2px rgba(37, 30, 24, 0.07);
+  --ds-shadow-sm: 0 2px 6px rgba(37, 30, 24, 0.11);
+  --ds-shadow-md: 0 10px 28px rgba(37, 30, 24, 0.14);
 
-  /* Transitions */
-  --ds-duration-fast: 160ms;
-  --ds-duration-normal: 240ms;
-  --ds-ease-standard: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --ds-duration-fast: 140ms;
+  --ds-duration-normal: 220ms;
+  --ds-ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
 :root.dark,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Surfaces & Fonds (Mode Nuit — Moka Profond) */
-  --ds-bg-canvas: #1E1916;
-  --ds-bg-surface: #28221E;
-  --ds-bg-elevated: #342C27;
-  --ds-border-subtle: #473D36;
-  --ds-border-strong: #E0D1B8;
+  --ds-canvas-well: #130f0c;
+  --ds-app-bar: #17120f;
+  --ds-toolbar: #1b1511;
+  --ds-panel: #201815;
+  --ds-surface: #261d18;
+  --ds-elevated: #2f241d;
+  --ds-hover: #382b22;
+  --ds-border-subtle: #342820;
+  --ds-border-strong: #524034;
 
-  /* Textes */
-  --ds-text-primary: #FAF7F2;
-  --ds-text-secondary: #D4C7B8;
-  --ds-text-muted: #A99B8D;
+  --ds-text-primary: #f0e7de;
+  --ds-text-secondary: #a8988a;
+  --ds-text-muted: #7c6d61;
 
-  /* Actions & Accents */
-  --ds-action-primary: #B09782;
-  --ds-action-primary-hover: #C8B39A;
-  --ds-on-action-primary: #1E1916;
-  --ds-accent-secondary: #826D5C;
-  --ds-accent-warm: #D48E72;
-  --ds-overlay-surface: rgba(30, 25, 22, 0.86);
-  --ds-overlay-elevated: rgba(40, 34, 30, 0.82);
+  --ds-accent: #c4681e;
+  --ds-accent-ink: #e58e45;
+  --ds-accent-soft: #3a2415;
+  --ds-on-accent: #fffaf5;
 
-  /* Statuts */
-  --ds-status-success: #86B37E;
-  --ds-status-warning: #E09B5A;
-  --ds-status-danger: #E07A7A;
-  --ds-status-info: #D48E72;
+  --ds-status-success: #79b37d;
+  --ds-status-warning: #e59d52;
+  --ds-status-danger: #e05a47;
 }

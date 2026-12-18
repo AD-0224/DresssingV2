@@ -1,7 +1,8 @@
 import { ChangeEvent, useEffect, useState } from 'react';
-import { Sparkles, X } from 'lucide-react';
 import { ColorHarmonyItem, Garment, HarmonyMode } from '../../types/dressing';
 import { fetchColorScheme } from '../../services/colors/fetchColorScheme';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 
 interface ColorHarmonyBarProps {
   wardrobe: Garment[];
@@ -89,10 +90,10 @@ export function ColorHarmonyBar(props: ColorHarmonyBarProps) {
 
         <div className="row-wrap">
           <button type="button" className="btn btn-primary btn-sm" onClick={onOpenColorimetry}>
-            <Sparkles size={14} /> Bilan Colorimétrie IA (3 photos)
+            <AtelierIcon name="couleurs" size={16} /> Bilan Colorimétrie
           </button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Fermer Couleurs">
-            <X size={16} />
+            <UiGlyph name="close" size={15} />
           </button>
         </div>
       </div>
@@ -120,7 +121,13 @@ export function ColorHarmonyBar(props: ColorHarmonyBarProps) {
           className={`tab-pill ${filterEnabled ? 'active' : ''}`}
           onClick={onToggleFilter}
         >
-          {filterEnabled ? '✓ Filtre dressing actif' : 'Filtrer le dressing'}
+          {filterEnabled ? (
+            <>
+              <UiGlyph name="check" size={13} /> Filtre dressing actif
+            </>
+          ) : (
+            'Filtrer le dressing'
+          )}
         </button>
       </div>
 

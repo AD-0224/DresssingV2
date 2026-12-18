@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { BarChart3, Calendar, ChevronDown, Moon, Shirt, Sun, User } from 'lucide-react';
 import { useDressing } from '../../context/DressingContext';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 import { WeatherQuickPopover } from '../weather/WeatherQuickPopover';
 
 function getUserInitials(name: string): string {
@@ -15,7 +16,7 @@ function getUserInitials(name: string): string {
 }
 
 export function TopBar() {
-  const { page, setPage, isNight, toggleTheme, profile, wardrobe } = useDressing();
+  const { page, setPage, isNight, toggleTheme, profile, wardrobe, aiDrawerOpen, openAI, closeAI } = useDressing();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
@@ -63,7 +64,8 @@ export function TopBar() {
             setPage('dressing');
           }}
         >
-          <span className="h2 topbar-brand-text">
+          <span className="topbar-brand-mark" aria-hidden="true" />
+          <span className="topbar-brand-text">
             Dressing <span className="sidebar-brand-accent">Numérique</span>
           </span>
         </button>
@@ -76,7 +78,7 @@ export function TopBar() {
               setPage('dressing');
             }}
           >
-            <Shirt size={16} />
+            <AtelierIcon name="dressing" size={18} />
             <span>Dressing &amp; Studio</span>
           </button>
 
@@ -87,7 +89,7 @@ export function TopBar() {
               setPage('calendrier');
             }}
           >
-            <Calendar size={16} />
+            <AtelierIcon name="agenda" size={18} />
             <span>Agenda &amp; Valises</span>
           </button>
         </nav>
@@ -97,12 +99,30 @@ export function TopBar() {
 
           <button
             type="button"
+            className={`topbar-ai-btn ${aiDrawerOpen ? 'active' : ''}`}
+            onClick={function () {
+              if (aiDrawerOpen) {
+                closeAI();
+              } else {
+                openAI();
+              }
+            }}
+            aria-expanded={aiDrawerOpen}
+            aria-label="Ouvrir le Styliste"
+            title="Styliste"
+          >
+            <AtelierIcon name="stylist" size={17} />
+            <span className="topbar-ai-label">Styliste</span>
+          </button>
+
+          <button
+            type="button"
             className="theme-toggle-btn"
             onClick={toggleTheme}
             title={themeLabel}
             aria-label={themeLabel}
           >
-            {isNight ? <Sun size={18} /> : <Moon size={18} />}
+            {isNight ? <AtelierIcon name="soleil" size={18} /> : <AtelierIcon name="lune" size={17} />}
           </button>
 
           <div className="popover-anchor" ref={menuRef}>
@@ -120,7 +140,7 @@ export function TopBar() {
                 {profile.userPhotoUrl ? <img src={profile.userPhotoUrl} alt={profile.name} /> : initials}
                 <span className="ds-avatar-status" title="Profil actif" />
               </div>
-              <ChevronDown size={14} className="avatar-chevron" />
+              <UiGlyph name="chevron-down" size={13} className="avatar-chevron" />
             </button>
 
             {menuOpen && (
@@ -140,8 +160,8 @@ export function TopBar() {
                     handleNavigateFromMenu('profil');
                   }}
                 >
-                  <User size={16} />
-                  <span>Mon Profil &amp; Configuration IA</span>
+                  <AtelierIcon name="profil" size={18} />
+                  <span>Mon Profil</span>
                 </button>
 
                 <button
@@ -152,7 +172,7 @@ export function TopBar() {
                     handleNavigateFromMenu('statistiques');
                   }}
                 >
-                  <BarChart3 size={16} />
+                  <AtelierIcon name="stats" size={18} />
                   <span>Statistiques &amp; Shopping</span>
                 </button>
               </div>

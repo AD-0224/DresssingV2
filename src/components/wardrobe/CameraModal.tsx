@@ -1,5 +1,6 @@
 import { MouseEvent, useEffect, useRef, useState } from 'react';
-import { Camera, RefreshCw, X } from 'lucide-react';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 
 interface CameraModalProps {
   title: string;
@@ -108,7 +109,7 @@ export function CameraModal(props: CameraModalProps) {
         <div className="modal-header">
           <h2 className="h2">{title}</h2>
           <button type="button" className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Fermer">
-            <X size={18} />
+            <UiGlyph name="close" size={16} />
           </button>
         </div>
 
@@ -131,7 +132,7 @@ export function CameraModal(props: CameraModalProps) {
 
         <div className="row-between">
           <button type="button" className="btn btn-secondary btn-sm" onClick={handleSwitchCamera}>
-            <RefreshCw size={14} /> Changer de caméra
+            <UiGlyph name="refresh" size={14} /> Changer de caméra
           </button>
 
           <div className="row-inline">
@@ -144,7 +145,7 @@ export function CameraModal(props: CameraModalProps) {
               onClick={handleSnap}
               disabled={!ready || Boolean(error)}
             >
-              <Camera size={16} /> Capturer la photo
+              <AtelierIcon name="camera" size={16} /> Capturer la photo
             </button>
           </div>
         </div>

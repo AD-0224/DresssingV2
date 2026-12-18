@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Cloud, CloudRain, MapPin, Snowflake, Sun } from 'lucide-react';
 import { useDressing } from '../../context/DressingContext';
 import { isRainyWeatherCode } from '../../services/weather/isRainyWeatherCode';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 import { CitySearchBar } from './CitySearchBar';
 
 function WeatherSmallIcon(props: { code: number; precipitation: number }) {
   const { code, precipitation } = props;
   if (code >= 71 && code <= 77) {
-    return <Snowflake size={15} />;
+    return <AtelierIcon name="neige" size={18} />;
   }
   if (isRainyWeatherCode(code, precipitation)) {
-    return <CloudRain size={15} />;
+    return <AtelierIcon name="pluie" size={18} />;
   }
   if (code <= 1) {
-    return <Sun size={15} />;
+    return <AtelierIcon name="soleil" size={18} />;
   }
-  return <Cloud size={15} />;
+  return <AtelierIcon name="nuage" size={18} />;
 }
 
 export function WeatherQuickPopover() {
@@ -70,7 +71,7 @@ export function WeatherQuickPopover() {
         <WeatherSmallIcon code={weather.weatherCode} precipitation={weather.precipitation} />
         <span className="weather-pill-city">{weather.city}</span>
         <strong>{weather.temperature}°C</strong>
-        <ChevronDown size={14} />
+        <UiGlyph name="chevron-down" size={13} />
       </button>
 
       {open && (
@@ -78,7 +79,7 @@ export function WeatherQuickPopover() {
           <div className="row-between">
             <div>
               <div className="row-inline">
-                <MapPin size={14} />
+                <UiGlyph name="pin" size={14} />
                 <strong className="list-row-title">{weather.city}</strong>
               </div>
               <p className="caption">
@@ -111,9 +112,9 @@ export function WeatherQuickPopover() {
                     <div key={day.date} className="weather-mini-day">
                       <span className="caption">{label}</span>
                       {rainDay ? (
-                        <CloudRain size={15} className="forecast-icon-rain" />
+                        <AtelierIcon name="pluie" size={18} />
                       ) : (
-                        <Sun size={15} className="forecast-icon-sun" />
+                        <AtelierIcon name="soleil" size={18} />
                       )}
                       <span className="weather-mini-temp">
                         {day.tempMax}°/{day.tempMin}°

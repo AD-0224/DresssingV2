@@ -1,0 +1,276 @@
+{
+  "model": "google/gemini-nano-banana-3",
+  "icons": {
+    "dressing": {
+      "subject": "minimalist tailored coat hanger with subtle notched shirt collar silhouette",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/dressing.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/dressing@32.png"
+        }
+      ]
+    },
+    "stylist": {
+      "subject": "sleek geometric editorial four-point star paired with minimal dressmaker needle",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/stylist.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/stylist@32.png"
+        }
+      ]
+    },
+    "cabine": {
+      "subject": "minimalist tailor dress form mannequin torso with subtle copper waist tape",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/cabine.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/cabine@32.png"
+        }
+      ]
+    },
+    "agenda": {
+      "subject": "crisp editorial calendar page with two top binding rings and geometric day block",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/agenda.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/agenda@32.png"
+        }
+      ]
+    },
+    "stats": {
+      "subject": "clean minimalist vertical bar chart with three stepped architectural columns and copper highlight bar",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/stats.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/stats@32.png"
+        }
+      ]
+    },
+    "couleurs": {
+      "subject": "overlapping fan of three rectangular fabric color swatches pinned at base",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/couleurs.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/couleurs@32.png"
+        }
+      ]
+    },
+    "profil": {
+      "subject": "minimalist geometric portrait bust silhouette inside clean thin circle",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/profil.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/profil@32.png"
+        }
+      ]
+    },
+    "valise": {
+      "subject": "minimalist rectangular travel suitcase with top handle and small copper luggage tag",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/valise.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/valise@32.png"
+        }
+      ]
+    },
+    "shopping": {
+      "subject": "minimalist structured luxury boutique tote bag with crisp arched handle",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/shopping.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/shopping@32.png"
+        }
+      ]
+    },
+    "soleil": {
+      "subject": "crisp geometric minimalist sun disk in warm parchment and burnished copper with eight short symmetrical architectural rays",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/soleil.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/soleil@32.png"
+        }
+      ]
+    },
+    "lune": {
+      "subject": "minimalist crescent moon with clean geometric curve in parchment and warm stone with one tiny burnished copper star dot",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/lune.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/lune@32.png"
+        }
+      ]
+    },
+    "nuage": {
+      "subject": "minimalist flat-layered architectural cloud with clean flat base in parchment and warm stone",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/nuage.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/nuage@32.png"
+        }
+      ]
+    },
+    "pluie": {
+      "subject": "minimalist flat architectural cloud in parchment and stone with three neat diagonal burnished copper raindrop dashes below",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/pluie.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/pluie@32.png"
+        }
+      ]
+    },
+    "neige": {
+      "subject": "clean six-pointed geometric snowflake crystal in parchment and stone with burnished copper center hexagon",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/neige.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/neige@32.png"
+        }
+      ]
+    },
+    "camera": {
+      "subject": "minimalist retro-editorial rangefinder camera silhouette with parchment body, warm stone top plate, and circular burnished copper lens ring",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/camera.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/camera@32.png"
+        }
+      ]
+    },
+    "coeur": {
+      "subject": "classic smooth perfectly symmetrical rounded heart icon with soft circular top lobes and tapered bottom point, solid burnished copper (#C4681E) flat fill with crisp dark umber (#4A3D34) outline and one tiny soft warm parchment (#E9E2D7) curved crescent highlight on the upper-left lobe — strictly NO origami, NO angular facets, NO straight polygon corners, unmistakable classic heart silhouette",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/coeur.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/coeur@32.png"
+        }
+      ]
+    },
+    "etiquette": {
+      "subject": "minimalist slanted rectangular fashion hang-tag in parchment with punched eyelet hole, cotton string, and burnished copper accent stripe",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/etiquette.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/etiquette@32.png"
+        }
+      ]
+    },
+    "cle": {
+      "subject": "minimalist architectural brass skeleton key with circular bow, clean geometric teeth, and burnished copper highlight",
+      "theme": "universal",
+      "variant": "glyph",
+      "files": [
+        {
+          "size": 64,
+          "path": "public/icons/generated/cle.png"
+        },
+        {
+          "size": 32,
+          "path": "public/icons/generated/cle@32.png"
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-12-18T17:04:05.588Z"
+}

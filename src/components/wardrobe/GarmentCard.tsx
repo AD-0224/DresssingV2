@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
-import { Check, Heart } from 'lucide-react';
 import { Garment } from '../../types/dressing';
+import { UiGlyph } from '../ui/UiGlyph';
 
 interface GarmentCardProps {
   garment: Garment;
@@ -26,7 +26,7 @@ export function GarmentCard(props: GarmentCardProps) {
 
         {isSelected && (
           <span className="garment-cabine-pill" title="Sélectionné dans la cabine">
-            <Check size={12} /> En cabine
+            <UiGlyph name="check" size={11} /> En cabine
           </span>
         )}
 
@@ -39,18 +39,20 @@ export function GarmentCard(props: GarmentCardProps) {
             }}
             aria-label={garment.isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
           >
-            <Heart size={15} fill={garment.isFavorite ? 'currentColor' : 'none'} />
+            <UiGlyph name={garment.isFavorite ? 'heart-filled' : 'heart'} size={15} />
           </button>
         )}
 
         <img src={garment.imageUrl} alt={garment.name} />
       </div>
 
-      <h3 className="h3">{garment.name}</h3>
-      <p className="caption">{displayedSubtitle}</p>
+      <div className="garment-card-body">
+        <h3 className="h3">{garment.name}</h3>
+        <p className="caption">{displayedSubtitle}</p>
 
-      {badges && <div className="garment-badges-row">{badges}</div>}
-      {footer && <div className="garment-actions-row">{footer}</div>}
+        {badges && <div className="garment-badges-row">{badges}</div>}
+        {footer && <div className="garment-actions-row">{footer}</div>}
+      </div>
     </article>
   );
 }

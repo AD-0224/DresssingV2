@@ -1,5 +1,4 @@
 import { ChangeEvent, FormEvent, MouseEvent, useState } from 'react';
-import { Camera, Sparkles, Upload, X } from 'lucide-react';
 import {
   Garment,
   GarmentCategory,
@@ -11,10 +10,11 @@ import {
 import { useDressing } from '../../context/DressingContext';
 import { extractDominantHexFromImage } from '../../services/colors/extractDominantHexFromImage';
 import { identifyGarmentFromPhoto } from '../../services/ai/identifyGarmentFromPhoto';
-import { resolveOpenRouterKey } from '../../services/ai/resolveOpenRouterKey';
 import { convertImageUrlToDataUrl } from '../../utils/media/convertImageUrlToDataUrl';
 import { readImageFileAsDataUrl } from '../../utils/media/readImageFileAsDataUrl';
 import { makeGarmentIllustration } from '../../data/initialData';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 import { CameraModal } from './CameraModal';
 
 interface GarmentModalProps {
@@ -82,7 +82,7 @@ export function GarmentModal(props: GarmentModalProps) {
   async function runAiIdentification(photoUrl: string) {
     if (!photoUrl || identifying) return;
     setIdentifying(true);
-    setAiStatus('Analyse IA du vêtement…');
+    setAiStatus('Analyse de la photo…');
 
     try {
       const resized = (await convertImageUrlToDataUrl(photoUrl)) || photoUrl;
@@ -93,9 +93,9 @@ export function GarmentModal(props: GarmentModalProps) {
         if (detected.couleur) setColorName(detected.couleur);
         if (detected.couleurHex) setColorHex(detected.couleurHex.toUpperCase());
         if (detected.saison) setSeason(detected.saison);
-        setAiStatus('Champs pré-remplis automatiquement par l’IA ✓');
+        setAiStatus('Détails du vêtement détectés automatiquement.');
       } else {
-        setAiStatus('Mode local : couleur dominante extraite (ajoutez une clé OpenRouter dans Profil pour l’identification IA).');
+        setAiStatus('Couleur dominante extraite automatiquement.');
       }
     } finally {
       setIdentifying(false);
@@ -107,12 +107,7 @@ export function GarmentModal(props: GarmentModalProps) {
     const dominantColor = await extractDominantHexFromImage(dataUrl);
     setColorHex(dominantColor);
     setColorName(`Teinte extraite (${dominantColor})`);
-
-    if (resolveOpenRouterKey(profile.openRouterApiKey)) {
-      await runAiIdentification(dataUrl);
-    } else {
-      setAiStatus('Couleur dominante extraite automatiquement.');
-    }
+    await runAiIdentification(dataUrl);
   }
 
   async function handleImageFileChange(event: ChangeEvent<HTMLInputElement>) {
@@ -172,7 +167,7 @@ export function GarmentModal(props: GarmentModalProps) {
         <div className="modal-header">
           <h2 className="h2">{initial ? 'Modifier la pièce' : 'Ajouter un vêtement'}</h2>
           <button type="button" className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Fermer">
-            <X size={18} />
+            <UiGlyph name="close" size={16} />
           </button>
         </div>
 
@@ -183,7 +178,7 @@ export function GarmentModal(props: GarmentModalProps) {
             </div>
 
             <div className="stack-xs btn-grow">
-              <p className="form-label">Photo du vêtement (couleur &amp; identification IA)</p>
+              <p className="form-label">Photo du vêtement</p>
               <div className="row-wrap">
                 <button
                   type="button"
@@ -192,10 +187,10 @@ export function GarmentModal(props: GarmentModalProps) {
                     setCameraOpen(true);
                   }}
                 >
-                  <Camera size={14} /> Prendre en photo
+                  <AtelierIcon name="camera" size={15} /> Prendre en photo
                 </button>
                 <label className="btn btn-secondary btn-sm">
-                  <Upload size={14} /> Importer une image
+                  <UiGlyph name="upload" size={13} /> Importer une image
                   <input type="file" accept="image/*" hidden onChange={handleImageFileChange} />
                 </label>
                 {imageUrl && (
@@ -207,7 +202,7 @@ export function GarmentModal(props: GarmentModalProps) {
                       runAiIdentification(imageUrl);
                     }}
                   >
-                    <Sparkles size={14} /> {identifying ? 'Analyse…' : 'Identifier par IA'}
+                    <AtelierIcon name="stylist" size={15} /> {identifying ? 'Analyse…' : 'Identifier le vêtement'}
                   </button>
                 )}
               </div>

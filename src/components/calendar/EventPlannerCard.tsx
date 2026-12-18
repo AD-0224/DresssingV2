@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
-import { Calendar as CalendarIcon, Plus, Trash2 } from 'lucide-react';
 import { CalendarEvent, Occasion, Outfit } from '../../types/dressing';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 
 const OCCASIONS: Occasion[] = ['Travail', 'Week-end', 'Sport', 'Soirée', 'Voyage'];
 
@@ -36,7 +37,7 @@ export function EventPlannerCard(props: EventPlannerCardProps) {
   return (
     <section className="card stack-md">
       <div className="row-inline">
-        <CalendarIcon size={18} />
+        <AtelierIcon name="agenda" size={20} />
         <h2 className="h2">Mes événements &amp; tenues prévues</h2>
       </div>
 
@@ -96,7 +97,7 @@ export function EventPlannerCard(props: EventPlannerCardProps) {
         </div>
 
         <button className="btn btn-primary btn-sm" type="submit">
-          <Plus size={14} /> Ajouter au calendrier
+          <UiGlyph name="plus" size={13} /> Ajouter au calendrier
         </button>
       </form>
 
@@ -125,7 +126,7 @@ export function EventPlannerCard(props: EventPlannerCardProps) {
                 }}
                 aria-label="Supprimer l'événement"
               >
-                <Trash2 size={14} />
+                <UiGlyph name="trash" size={14} />
               </button>
             </div>
           );

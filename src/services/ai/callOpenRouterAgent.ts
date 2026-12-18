@@ -30,21 +30,21 @@ function generateLocalFallbackResponse(userText: string, systemPrompt: string): 
   const lower = userText.toLowerCase();
 
   if (lower.includes('essayage') || lower.includes('simulation') || lower.includes('photo')) {
-    return `✨ **Simulation d'essayage virtuel (aperçu local)**\n\nVotre morphologie et les coupes sélectionnées s'équilibrent harmonieusement : privilégiez une taille marquée et des teintes neutres beige/taupe pour allonger la silhouette.\n\n💡 *Astuce : Ajoutez votre clé API OpenRouter dans **Profil** pour activer le modèle multimodal \`${OPENROUTER_MODELS.stylist}\` sur vos vraies photos.*`;
+    return `Avis sur votre essayage\n\nLes proportions et les coupes sélectionnées s'équilibrent harmonieusement : une taille légèrement marquée et des teintes neutres écru et taupe allongeront naturellement la silhouette.`;
   }
 
   if (lower.includes('valise') || lower.includes('voyage')) {
-    return `🧳 **Conseil Valise Capsule**\n\nPour optimiser votre bagage, partez sur 1 manteau polyvalent, 3 hauts neutres (ivoire, avoine, taupe), 2 bas coordonnables et 1 paire de chaussures imperméables. Chaque pièce doit former au moins 3 tenues différentes.`;
+    return `Conseil Valise Capsule\n\nPour optimiser votre bagage, partez sur 1 manteau polyvalent, 3 hauts neutres (écru, avoine, taupe), 2 bas coordonnables et 1 paire de chaussures adaptées à la météo. Chaque pièce doit former au moins 3 tenues différentes.`;
   }
 
   if (lower.includes('vendre') || lower.includes('doublon') || lower.includes('shopping')) {
-    return `🏷️ **Audit Dressing & Revente**\n\nLes pièces portées moins de 3 fois (comme votre robe satinée ou blazer lin) peuvent être mises en vente pour financer une pièce manquante utile — par exemple des bottines en cuir lisse adaptées aux jours de pluie.`;
+    return `Conseil Garde-robe & Revente\n\nLes pièces rarement portées peuvent être revendues pour investir dans un basique durable qui manque à votre vestiaire, par exemple des bottines en cuir lisse pour les journées pluvieuses.`;
   }
 
   const tempMatch = systemPrompt.match(/Température : (-?\d+)°C/);
   const temp = tempMatch ? Number(tempMatch[1]) : 10;
 
-  return `✨ **Recommandation de votre Styliste IA**\n\nAvec **${temp}°C** aujourd'hui, je vous conseille :\n1. **Look Travail** : Pull col roulé laine avoine + Pantalon tailleur moka + Trench-coat ceinturé.\n2. **Look Confort** : Chemise en lin ivoire sous le pull avoine + Baskets cuir blanc.\n\n*(Règles appliquées : daim exclu si pluie, couche chaude activée sous 12°C.)*`;
+  return `Suggestions pour aujourd'hui (${temp}°C)\n\n1. Bureau : Pull col roulé laine avoine + Pantalon tailleur moka + Trench-coat ceinturé.\n2. Détente : Chemise en lin ivoire sous le pull avoine + Baskets cuir blanc.`;
 }
 
 function buildUserContent(userText: string, imageUrls: string[]): string | OpenRouterContentPart[] {
@@ -105,14 +105,13 @@ export async function callOpenRouterAgent(params: AgentCallParams): Promise<Agen
     }
 
     output = {
-      text: textContent || 'Voici votre simulation d’essayage virtuel générée par l’IA.',
+      text: textContent || 'Votre essayage virtuel est prêt.',
       generatedImageUrl: imageUrl,
       usedRemoteApi: true
     };
-  } catch (error) {
-    const message = error instanceof Error ? error.message : 'Erreur réseau';
+  } catch {
     output = {
-      text: `${generateLocalFallbackResponse(userText, systemPrompt)}\n\n_(Mode assistant local activé suite à : ${message})_`,
+      text: generateLocalFallbackResponse(userText, systemPrompt),
       usedRemoteApi: false
     };
   } finally {

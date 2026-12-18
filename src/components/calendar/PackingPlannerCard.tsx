@@ -1,10 +1,11 @@
 import { FormEvent, useState } from 'react';
-import { Luggage, Sparkles } from 'lucide-react';
 import { Garment, Occasion } from '../../types/dressing';
 import { searchCityCoordinates } from '../../services/weather/searchCityCoordinates';
 import { fetchWeather } from '../../services/weather/fetchWeather';
 import { isRainyWeatherCode } from '../../services/weather/isRainyWeatherCode';
 import { buildSmartPackingList } from '../../domain/stylist/buildSmartPackingList';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 
 const OCCASIONS: Occasion[] = ['Travail', 'Week-end', 'Sport', 'Soirée', 'Voyage'];
 
@@ -56,7 +57,7 @@ export function PackingPlannerCard(props: PackingPlannerCardProps) {
   return (
     <section className="card stack-md">
       <div className="row-inline">
-        <Luggage size={18} />
+        <AtelierIcon name="valise" size={20} />
         <h2 className="h2">Planificateur de valise intelligent</h2>
       </div>
       <p className="caption">
@@ -112,7 +113,7 @@ export function PackingPlannerCard(props: PackingPlannerCardProps) {
         </div>
 
         <button className="btn btn-primary" type="submit" disabled={loading}>
-          <Sparkles size={15} /> {loading ? 'Analyse météo…' : 'Générer ma valise capsule'}
+          {loading ? 'Analyse météo…' : 'Générer ma valise capsule'}
         </button>
       </form>
 
@@ -132,7 +133,9 @@ export function PackingPlannerCard(props: PackingPlannerCardProps) {
             {packingResult.items.map(function (garment) {
               return (
                 <div key={garment.id} className="list-row-item">
-                  <span>✓ {garment.name}</span>
+                  <span className="row-inline">
+                    <UiGlyph name="check" size={13} /> {garment.name}
+                  </span>
                   <span className="caption">{garment.category}</span>
                 </div>
               );

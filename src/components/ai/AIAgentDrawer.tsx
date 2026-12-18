@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Bot, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import { ChatMessage } from '../../types/dressing';
 import { useDressing } from '../../context/DressingContext';
-import { OPENROUTER_MODELS } from '../../services/ai/resolveOpenRouterKey';
 import { buildSystemPromptFromSkills } from '../../services/ai/buildSystemPromptFromSkills';
 import { callOpenRouterAgent } from '../../services/ai/callOpenRouterAgent';
+import { AtelierIcon } from '../ui/AtelierIcon';
+import { UiGlyph } from '../ui/UiGlyph';
 import { AIChatPanel } from './AIChatPanel';
 import { AISkillsPanel } from './AISkillsPanel';
 
@@ -26,8 +26,7 @@ export function AIAgentDrawer() {
       id: 'm-welcome',
       role: 'assistant',
       timestamp: 'Maintenant',
-      skillUsed: 'Styliste Météo Intelligent',
-      content: `Bonjour ${firstName} ✨ Je suis votre Agent IA Styliste (${OPENROUTER_MODELS.stylist}). Je m'appuie sur ${enabledSkillsCount} skills actifs pour vous conseiller selon la météo de ${weather.city} (${weather.temperature}°C).`
+      content: `Bonjour ${firstName}. Je suis votre styliste personnel. Je vous accompagne selon la météo à ${weather.city} (${weather.temperature}°C) et les pièces de votre garde-robe.`
     }
   ]);
 
@@ -62,16 +61,12 @@ export function AIAgentDrawer() {
       });
 
       const answerTime = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      const skillSource = response.usedRemoteApi
-        ? `OpenRouter • ${OPENROUTER_MODELS.stylist}`
-        : 'Moteur Skills Local';
 
       const assistantMessage: ChatMessage = {
         id: `m-${Date.now() + 1}`,
         role: 'assistant',
         content: response.text,
-        timestamp: answerTime,
-        skillUsed: skillSource
+        timestamp: answerTime
       };
 
       setMessages(function (prev) {
@@ -87,16 +82,16 @@ export function AIAgentDrawer() {
       <div className="ai-drawer-header">
         <div className="row-inline">
           <div className="ai-bot-avatar">
-            <Bot size={20} />
+            <AtelierIcon name="stylist" size={22} />
           </div>
           <div>
-            <h3 className="h3">Agent Styliste IA</h3>
-            <p className="caption">Votre conseiller mode personnalisé</p>
+            <h3 className="h3">Styliste Personnel</h3>
+            <p className="caption">Votre conseiller mode sur mesure</p>
           </div>
         </div>
 
         <button type="button" className="btn btn-ghost btn-sm" onClick={closeAI} aria-label="Fermer">
-          <X size={18} />
+          <UiGlyph name="close" size={16} />
         </button>
       </div>
 
@@ -109,8 +104,7 @@ export function AIAgentDrawer() {
               setTab('chat');
             }}
           >
-            <Sparkles size={14} className="icon-inline" />
-            Discussion IA
+            Discussion
           </button>
           <button
             type="button"
@@ -119,8 +113,7 @@ export function AIAgentDrawer() {
               setTab('skills');
             }}
           >
-            <SlidersHorizontal size={14} className="icon-inline" />
-            Skills &amp; Directives ({enabledSkillsCount})
+            Préférences ({enabledSkillsCount})
           </button>
         </div>
       </div>

@@ -1,5 +1,5 @@
-import { Bot } from 'lucide-react';
 import { DressingProvider, useDressing } from './context/DressingContext';
+import { useCardBorderGlow } from './hooks/useCardBorderGlow';
 import { WeatherAmbientBackdrop } from './components/weather/WeatherAmbientBackdrop';
 import { TopBar } from './components/layout/TopBar';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
@@ -20,7 +20,7 @@ function ActivePageView() {
 }
 
 function AppShell() {
-  const { aiDrawerOpen, openAI } = useDressing();
+  useCardBorderGlow();
 
   return (
     <div className="app-shell">
@@ -32,14 +32,6 @@ function AppShell() {
       </main>
 
       <MobileBottomNav />
-
-      {!aiDrawerOpen && (
-        <button type="button" className="btn btn-primary ai-fab" onClick={openAI}>
-          <Bot size={18} />
-          <span>Styliste IA</span>
-        </button>
-      )}
-
       <AIAgentDrawer />
       <ToastNotification />
     </div>

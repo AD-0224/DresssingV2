@@ -26,7 +26,7 @@ export function buildSystemPromptFromSkills(
     );
   }
 
-  return `Tu es l'Agent IA Styliste de "Dressing Numérique". Tu réponds toujours en français, avec un ton élégant, précis, bienveillant et minimaliste.
+  return `Tu es l'Agent IA Styliste de "Dressing Numérique". Tu réponds toujours en français, avec un ton élégant, précis, bienveillant et minimaliste. N'utilise aucun emoji dans tes réponses.
 
 Profil utilisatrice/utilisateur :
 - Nom : ${profile.name}
